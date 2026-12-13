@@ -127,7 +127,9 @@ export default function OnboardingBank() {
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange} disabled={banksLoading}>
                   <SelectTrigger className="mt-1.5 w-full">
-                    <SelectValue placeholder={banksLoading ? 'Loading banks…' : 'Select bank'} />
+                    <SelectValue placeholder={banksLoading ? 'Loading banks…' : 'Select bank'}>
+                      {(code: string) => banks?.find(bank => bank.code === code)?.name || 'Select bank'}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     {banks?.map(bank => (
