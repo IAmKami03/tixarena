@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { toast } from 'react-toastify'
 import { Copy, Diamond, Edit3, Loader2, MoreHorizontal, Music2, PlayCircle, Plus, Search, Star, Trash2, Users, Ban, CalendarClock } from 'lucide-react'
@@ -37,14 +37,13 @@ export default function OrganizerEvents() {
 
   const events = data?.events ?? []
 
-  const filtered = useMemo(() => {
-    return events.filter(event => {
-      const displayStatus = deriveEventDisplayStatus(event)
-      if (filter !== 'all' && displayStatus !== filter) return false
-      if (search.trim() && !(event.title ?? 'Untitled event').toLowerCase().includes(search.trim().toLowerCase())) return false
-      return true
-    })
-  }, [events, filter, search])
+  // No useMemo needed: the React Compiler memoises this.
+  const filtered = events.filter(event => {
+    const displayStatus = deriveEventDisplayStatus(event)
+    if (filter !== 'all' && displayStatus !== filter) return false
+    if (search.trim() && !(event.title ?? 'Untitled event').toLowerCase().includes(search.trim().toLowerCase())) return false
+    return true
+  })
 
   const handleDelete = (event: ApiMyEvent) => {
     if (!window.confirm(`Delete "${event.title ?? 'this draft'}"? This can't be undone.`)) return

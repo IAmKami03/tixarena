@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { Landmark, Loader2, ShieldCheck } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -40,14 +40,15 @@ export function EditBankAccountDialog({
   const resolveAccount = useResolveAccount()
   const saveProfile = useSaveOrganizerProfile()
 
-  const [accountName, setAccountName] = useState(profile?.accountName ?? '')
-  const [resolveError, setResolveError] = useState<string | null>(null)
+  // The last Paystack lookup, tagged with the details it was for. The name
+  // and error below only count while they match what's typed now, so no
+  // effect has to clear them, and a slow reply for old details is ignored.
+  const [lookup, setLookup] = useState<{ key: string; accountName?: string; error?: string }>({ key: '' })
 
   const {
     control,
     register,
     handleSubmit,
-    watch,
     reset,
     formState: { errors },
   } = useForm<BankFormValues>({
@@ -57,16 +58,25 @@ export function EditBankAccountDialog({
     },
   })
 
-  const bankCode = watch('bankCode')
-  const accountNumber = watch('accountNumber')
+  // useWatch is a hook, so (unlike the watch function) it lets the React
+  // Compiler keep optimising this component.
+  const bankCode = useWatch({ control, name: 'bankCode' })
+  const accountNumber = useWatch({ control, name: 'accountNumber' })
+  const detailsKey = `${bankCode}:${accountNumber}`
+  // Unchanged saved details are already verified, so use the saved name.
+  const isSavedDetails = bankCode === profile?.bankCode && accountNumber === profile?.accountNumber
+  const accountName = isSavedDetails
+    ? (profile?.accountName ?? '')
+    : lookup.key === detailsKey
+      ? (lookup.accountName ?? '')
+      : ''
+  const resolveError = !isSavedDetails && lookup.key === detailsKey ? (lookup.error ?? null) : null
 
   // Re-seed the form with the latest saved details every time the dialog
   // opens, so it doesn't show stale values from a previous open/close.
   useEffect(() => {
     if (!open) return
     reset({ bankCode: profile?.bankCode ?? '', accountNumber: profile?.accountNumber ?? '' })
-    setAccountName(profile?.accountName ?? '')
-    setResolveError(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
@@ -74,30 +84,23 @@ export function EditBankAccountDialog({
   // skip it entirely if these are still exactly the already-saved details
   // (no need to re-verify an account that's already on file and unchanged).
   useEffect(() => {
-    if (bankCode === profile?.bankCode && accountNumber === profile?.accountNumber) {
-      setAccountName(profile?.accountName ?? '')
-      setResolveError(null)
-      return
-    }
-
-    setAccountName('')
-    setResolveError(null)
+    if (isSavedDetails) return
     if (!bankCode || accountNumber?.length !== 10) return
 
+    const key = detailsKey
     const timeout = setTimeout(() => {
       resolveAccount.mutate(
         { bankCode, accountNumber },
         {
-          onSuccess: ({ data }) => setAccountName(data.accountName),
-          onError: (err: Error) => setResolveError(err.message),
+          onSuccess: ({ data }) => setLookup({ key, accountName: data.accountName }),
+          onError: (err: Error) => setLookup({ key, error: err.message }),
         }
       )
-       
     }, 500)
 
     return () => clearTimeout(timeout)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bankCode, accountNumber])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- resolveAccount is a fresh object each render
+  }, [bankCode, accountNumber, detailsKey, isSavedDetails])
 
   const onSubmit = (data: BankFormValues) => {
     if (!accountName) {

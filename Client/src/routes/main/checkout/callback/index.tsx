@@ -35,7 +35,6 @@ export default function CheckoutCallback() {
   // Comes straight from the order itself (getOrderByReference populates
   // it once status is 'paid') rather than cross-referencing my-tickets —
   // that endpoint requires a session, which a guest checkout doesn't have.
-  const eventTickets = order?.tickets ?? []
 
   const [hasGivenUp, setHasGivenUp] = useState(false)
   useEffect(() => {
@@ -45,6 +44,7 @@ export default function CheckoutCallback() {
   }, [status, reference])
 
   useEffect(() => {
+    const eventTickets = order?.tickets ?? []
     if (status === 'paid' && order && eventTickets.length > 0) {
       const successState: CheckoutSuccessState = {
         eventTitle: order.event.title,
@@ -56,7 +56,7 @@ export default function CheckoutCallback() {
       }
       navigate('/checkout/success', { state: successState, replace: true })
     }
-  }, [status, order, eventTickets, navigate, isAuthenticated])
+  }, [status, order, navigate, isAuthenticated])
 
   if (!reference) {
     return <Navigate to="/explore" replace />

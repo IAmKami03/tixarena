@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useNavigate } from 'react-router'
 import { toast } from 'react-toastify'
 import { Landmark, Loader2, ShieldCheck } from 'lucide-react'
@@ -24,14 +24,15 @@ export default function OnboardingBank() {
   const resolveAccount = useResolveAccount()
   const saveProfile = useSaveOrganizerProfile()
 
-  const [accountName, setAccountName] = useState(profile?.accountName ?? '')
-  const [resolveError, setResolveError] = useState<string | null>(null)
+  // The last Paystack lookup, tagged with the details it was for. The name
+  // and error below only count while they match what's typed now, so no
+  // effect has to clear them, and a slow reply for old details is ignored.
+  const [lookup, setLookup] = useState<{ key: string; accountName?: string; error?: string }>({ key: '' })
 
   const {
     control,
     register,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm<BankFormValues>({
     defaultValues: {
@@ -40,31 +41,34 @@ export default function OnboardingBank() {
     },
   })
 
-  const bankCode = watch('bankCode')
-  const accountNumber = watch('accountNumber')
+  // useWatch is a hook, so (unlike the watch function) it lets the React
+  // Compiler keep optimising this component.
+  const bankCode = useWatch({ control, name: 'bankCode' })
+  const accountNumber = useWatch({ control, name: 'accountNumber' })
+  const detailsKey = `${bankCode}:${accountNumber}`
+  const accountName = lookup.key === detailsKey ? (lookup.accountName ?? '') : ''
+  const resolveError = lookup.key === detailsKey ? (lookup.error ?? null) : null
 
   // Auto-resolve as soon as both fields look complete — this is what
   // "we verify it with paystack" means in practice: the account holder
   // name is never typed by hand, only ever confirmed by Paystack.
   useEffect(() => {
-    setAccountName('')
-    setResolveError(null)
     if (!bankCode || accountNumber?.length !== 10) return
 
+    const key = detailsKey
     const timeout = setTimeout(() => {
       resolveAccount.mutate(
         { bankCode, accountNumber },
         {
-          onSuccess: ({ data }) => setAccountName(data.accountName),
-          onError: (err: Error) => setResolveError(err.message),
+          onSuccess: ({ data }) => setLookup({ key, accountName: data.accountName }),
+          onError: (err: Error) => setLookup({ key, error: err.message }),
         }
       )
-       
     }, 500)
 
     return () => clearTimeout(timeout)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bankCode, accountNumber])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- resolveAccount is a fresh object each render
+  }, [bankCode, accountNumber, detailsKey])
 
   const onSubmit = (data: BankFormValues) => {
     if (!accountName) {
