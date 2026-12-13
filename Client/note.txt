@@ -1,0 +1,255 @@
+import { Calendar, Clock, MapPin, type LucideIcon } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import ActionBtn from '@/components/ui/action-btn'
+import { cn } from '@/lib/utils'
+
+export interface TicketCardData {
+  id: string
+  categoryIcon: LucideIcon
+  categoryLabel: string
+  tierLabel: string
+  tierVariant: 'outline' | 'free'
+  title: string
+  date: string
+  time: string
+  entryLabel: string
+  venue: string
+  attendeeName: string
+  admits: number
+  ticketId: string
+  ticketCode: string
+  statusNote: string
+  secondaryAction?: { label: string; variant: 'destructive' }
+}
+
+function MetaItem({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
+  return (
+    <div className="flex items-start gap-2">
+      <Icon className="mt-0.5 size-4 text-white/50" />
+      <div>
+        <p className="text-[10px] tracking-wide text-white/50 uppercase">{label}</p>
+        <p className="text-sm font-medium">{value}</p>
+      </div>
+    </div>
+  )
+}
+
+export function TicketCard({ ticket }: { ticket: TicketCardData }) {
+  const Icon = ticket.categoryIcon
+
+  return (
+    <div>
+      <div className="flex flex-col overflow-hidden rounded-2xl shadow-sm sm:flex-row">
+        {/* Main stub — dark, holds the event details */}
+        <div
+          className="flex-1 p-6 text-white"
+          style={{ background: 'linear-gradient(to bottom right, #0C5C48, #021713)' }}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-medium tracking-wide uppercase">
+              <Icon className="size-3" />
+              {ticket.categoryLabel}
+            </span>
+            {ticket.tierVariant === 'free' ? (
+              <Badge className="bg-amber-500 text-white">{ticket.tierLabel}</Badge>
+            ) : (
+              <Badge variant="outline" className="border-emerald-400 text-emerald-400">
+                {ticket.tierLabel}
+              </Badge>
+            )}
+          </div>
+
+          <h3 className="mt-4 text-2xl font-bold">{ticket.title}</h3>
+
+          <div className="mt-5 grid grid-cols-3 gap-2">
+            <MetaItem icon={Calendar} label="Date" value={ticket.date} />
+            <MetaItem icon={Clock} label="Time" value={ticket.time} />
+            <MetaItem icon={MapPin} label="Entry" value={ticket.entryLabel} />
+          </div>
+
+          <p className="mt-5 flex items-center gap-1.5 text-xs text-white/60">
+            <MapPin className="size-3.5" />
+            {ticket.venue} · {ticket.attendeeName} · Admits {ticket.admits}
+          </p>
+        </div>
+
+        {/* Tear-off stub — QR + ticket id */}
+        <div className="flex shrink-0 flex-col items-center gap-3 border-t-2 border-dashed border-border bg-background p-5 sm:w-48 sm:border-t-0 sm:border-l-2">
+          <Badge variant="outline" className="rounded-full border-emerald-500 text-emerald-600">
+            Admit {ticket.admits}
+          </Badge>
+          {/* QR placeholder — swap for the real data URL from GET /api/v1/tickets/:ticketId/qrcode */}
+          <img src="/qr.png" alt="" className='w-20 h-20 object-contain' />
+          <div className="w-full border-t border-dashed border-border pt-3 text-center">
+            <p className="text-[10px] tracking-wide text-muted-foreground uppercase">Ticket ID</p>
+            <p className="text-sm font-bold text-foreground">{ticket.ticketId}</p>
+            <p className="text-xs text-muted-foreground">{ticket.ticketCode}</p>
+            <p className="mt-1 text-xs text-muted-foreground italic">Non-transferable</p>
+            <p className="mt-1 text-xs font-medium text-brand-green">Eventra</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <span className="flex size-3.5 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">✓</span>
+          {ticket.statusNote}
+        </p>
+        <div className="flex gap-2">
+          <ActionBtn text="Add to calendar" variant="outline" />
+          {ticket.secondaryAction && (
+            <ActionBtn
+              text={ticket.secondaryAction.label}
+              classname="border border-destructive/40 bg-transparent text-destructive hover:bg-destructive/5"
+            />
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+
+/////////////////////////////////////////
+
+
+
+import { QrCode, Shield, Star, Tag, Users, Zap } from 'lucide-react'
+import { MapPin } from 'lucide-react'
+import { Link } from 'react-router'
+import ActionBtn from '@/components/ui/action-btn'
+import { Card } from '@/components/ui/card'
+import { ImagePlaceholder } from '@/components/image-placeholder'
+import { FinalCta } from '@/components/final-cta'
+
+const PRINCIPLES = [
+  {
+    icon: Shield,
+    heading: 'Trust first',
+    description: "A ticket that can't be faked and money that arrives on time. Everything else comes after.",
+  },
+  {
+    icon: Star,
+    heading: 'Made for here',
+    description: 'Built around how Nigerians really pay and party — not a template borrowed from abroad.',
+  },
+  {
+    icon: Zap,
+    heading: 'Simple & fast',
+    description: 'Find, pay and get in — in seconds. Powerful for organizers, effortless for fans.',
+  },
+]
+
+const STATS = [
+  { icon: Tag, value: '₦2B+', label: 'Tickets processed' },
+  { icon: Users, value: '50k', label: 'Organizers' },
+  { icon: QrCode, value: '120k', label: 'Tickets Scanned' },
+  { icon: MapPin, value: '18', label: 'Cities & Counting' },
+]
+
+export default function About() {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      {/* Intro */}
+      <div className="grid items-center gap-10 md:grid-cols-2">
+        <div>
+          <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— About Eventra</p>
+          <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-foreground">
+            We&apos;re fixing how Nigeria buys tickets.
+          </h1>
+          <p className="mt-4 text-muted-foreground">
+            For too long, buying a ticket meant sending a transfer to a stranger and hoping the screenshot
+            works at the gate. Eventra replaces that with real payments and a ticket that can&apos;t be faked —
+            so fans show up with confidence and organizers get paid without stress.
+          </p>
+          <Link to="/explore" className="mt-5 inline-block">
+            <ActionBtn text="Explore events" classname="bg-brand-green text-white hover:bg-brand-green/90" />
+          </Link>
+        </div>
+        <img className="aspect-4/3 w-full rounded-2xl" src="/abo.png" alt="About Eventra" />
+      </div>
+
+      {/* Origin story + ticket preview */}
+      <div className="mt-20 grid items-center gap-10 md:grid-cols-2">
+        <div className="relative">
+         <img src="/hapi.png" alt="" className='w-81 h-113' />
+         <img src="/lego.png" alt="" className='w-62 h-100 absolute top-20 left-70 z-10' />
+          <Card className="absolute z-20 -bottom-8 left-59 w-46 h-60 gap-2 p-4 shadow-lg">
+            <p className="text-xs text-muted-foreground">Your ticket</p>
+            <p className="text-sm font-semibold text-foreground">Afrobeat live concert</p>
+            <p className="text-xs text-muted-foreground">Sat, 24 June 2026 · 6:00pm</p>
+            <p className="text-xs text-muted-foreground">Eko Convention Centre, Lagos</p>
+            <span className="mt-1 w-fit rounded-full border border-brand-green px-2 py-0.5 text-[10px] font-medium text-brand-green">
+              VIP Access
+            </span>
+            <img src="/qr.png" alt="" className='w-20 h-20 object-contain' />
+          </Card>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            Build for the way lagos actually parties
+          </h2>
+          <div className="mt-4 flex flex-col gap-4 text-muted-foreground">
+            <p>
+              Eventra started with a simple frustration: the best events in the city were the hardest to buy
+              into. Tickets lived in DMs, payments were manual, and fakes were everywhere.
+            </p>
+            <p>
+              So we built one place to discover events, pay the way you already pay — card, transfer, or USSD
+              — and hold a ticket you can trust.
+            </p>
+            <p>For organizers, that means selling more, chasing less, and getting settled on time.</p>
+            <p>We&apos;re just getting started, and we&apos;re building it for the culture.</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Principles */}
+      <div className="mt-20">
+        <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— What we believe</p>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Our principles</h2>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {PRINCIPLES.map(principle => (
+            <Card key={principle.heading} className="gap-3 p-5">
+              <span className="flex size-9 items-center justify-center rounded-full bg-brand-mint text-brand-green">
+                <principle.icon className="size-4" />
+              </span>
+              <p className="font-semibold text-foreground">{principle.heading}</p>
+              <p className="text-sm text-muted-foreground">{principle.description}</p>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        {STATS.map(stat => (
+          <div key={stat.label} className="flex items-center gap-3">
+            <span className="flex size-11 items-center justify-center rounded-full bg-brand-mint text-brand-green">
+              <stat.icon className="size-5" />
+            </span>
+            <div>
+              <p className="text-lg font-bold text-foreground">{stat.value}</p>
+              <p className="text-xs text-muted-foreground">{stat.label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-14">
+        <FinalCta
+          eyebrow="Come build the culture"
+          heading="Ready to join the party?"
+          description="Discover your next event, or start selling tickets to your own."
+          primaryLabel="Find an event"
+          primaryTo="/explore"
+          secondaryLabel="Talk to us"
+          secondaryTo="/contact"
+        />
+      </div>
+    </div>
+  )
+}
