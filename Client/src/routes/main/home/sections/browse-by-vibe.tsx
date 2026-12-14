@@ -21,12 +21,12 @@ export function BrowseByVibe() {
     <section className="mx-auto max-w-6xl xl:max-w-[1320px] px-5 py-16 sm:px-8">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— Something for everyone</p>
+          <p className="text-xs font-medium tracking-wide text-brand uppercase">— Something for everyone</p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Browse by vibe</h2>
         </div>
         <Link
           to="/explore"
-          className="hidden shrink-0 items-center gap-1 text-sm font-medium text-brand-green hover:underline sm:flex"
+          className="hidden shrink-0 items-center gap-1 text-sm font-medium text-brand hover:underline sm:flex"
         >
           All Categories <ArrowRight className="size-4" />
         </Link>

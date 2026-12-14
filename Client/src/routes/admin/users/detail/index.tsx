@@ -40,14 +40,14 @@ export default function AdminUserDetail() {
 
   return (
     <div className="mx-auto max-w-3xl pb-20">
-      <Link to="/admin/users" className="flex items-center gap-1 text-xs font-medium text-brand-green">
+      <Link to="/admin/users" className="flex items-center gap-1 text-xs font-medium text-brand">
         <ArrowLeft className="size-3.5" />
         Back to users
       </Link>
 
       <div className="mt-2 flex items-center gap-3">
         <h1 className="text-2xl font-bold text-foreground">{user.fullname}</h1>
-        <Badge className={user.isSuspended ? 'bg-destructive/10 text-destructive' : 'bg-brand-mint text-brand-green'}>
+        <Badge className={user.isSuspended ? 'bg-destructive/10 text-destructive' : 'bg-brand-soft text-brand'}>
           {user.isSuspended ? 'SUSPENDED' : 'Active'}
         </Badge>
       </div>
@@ -107,7 +107,7 @@ export default function AdminUserDetail() {
               <Button
                 type="button"
                 variant={user.isSuspended ? undefined : 'destructive'}
-                className={user.isSuspended ? 'bg-brand-green text-white hover:bg-brand-green/90' : undefined}
+                className={user.isSuspended ? 'bg-brand text-white hover:bg-brand/90' : undefined}
                 loading={suspendAttendee.isPending || unsuspendAttendee.isPending}
                 onClick={handleToggleSuspend}
               >

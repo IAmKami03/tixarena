@@ -43,12 +43,12 @@ export default function PromotionsCallback() {
   if (!isLoading && promotion?.paid) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center px-4 py-24 text-center sm:px-6">
-        <CheckCircle2 className="size-10 text-brand-green" />
+        <CheckCircle2 className="size-10 text-brand" />
         <h1 className="mt-4 text-2xl font-bold text-foreground">Payment received</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {promotion.eventTitle} is queued for admin review — it'll go live once approved.
         </p>
-        <Link to="/organizer/promotions" className="mt-6 inline-flex h-9 items-center rounded-lg bg-brand-green px-4 text-sm font-medium text-white">
+        <Link to="/organizer/promotions" className="mt-6 inline-flex h-9 items-center rounded-lg bg-brand px-4 text-sm font-medium text-white">
           Back to Promotions
         </Link>
       </div>
@@ -57,7 +57,7 @@ export default function PromotionsCallback() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 py-24 text-center sm:px-6">
-      <Loader2 className="size-10 animate-spin text-brand-green" />
+      <Loader2 className="size-10 animate-spin text-brand" />
       <h1 className="mt-4 text-2xl font-bold text-foreground">Confirming your payment…</h1>
       <p className="mt-2 text-sm text-muted-foreground">This usually takes a few seconds. Don't close this page.</p>
     </div>

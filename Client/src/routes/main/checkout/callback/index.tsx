@@ -69,7 +69,7 @@ export default function CheckoutCallback() {
         <h1 className="mt-4 text-2xl font-bold text-foreground">Couldn't find that order</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           If money left your account, it hasn't been lost — check{' '}
-          <Link to={myTicketsPath} className="font-medium text-brand-green">
+          <Link to={myTicketsPath} className="font-medium text-brand">
             My tickets
           </Link>{' '}
           in a minute, or contact support with reference <span className="font-mono">{reference}</span>.
@@ -86,7 +86,7 @@ export default function CheckoutCallback() {
         <p className="mt-2 text-sm text-muted-foreground">Nothing was charged. You can try again from the event page.</p>
         {order && (
           <Link to={`/events/${order.event.slug}`} className="mt-6 inline-block">
-            <ActionBtn text="Back to event" classname="bg-brand-green text-white hover:bg-brand-green/90" />
+            <ActionBtn text="Back to event" classname="bg-brand text-white hover:bg-brand/90" />
           </Link>
         )}
       </div>
@@ -98,7 +98,7 @@ export default function CheckoutCallback() {
   // having enough ticket data to redirect.
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 py-24 text-center sm:px-6">
-      <Loader2 className={cn('size-10 text-brand-green', !hasGivenUp && 'animate-spin')} />
+      <Loader2 className={cn('size-10 text-brand', !hasGivenUp && 'animate-spin')} />
       <h1 className="mt-4 text-2xl font-bold text-foreground">
         {hasGivenUp ? "Still confirming — this is taking longer than usual" : 'Confirming your payment…'}
       </h1>
@@ -110,7 +110,7 @@ export default function CheckoutCallback() {
       {!isLoading && (
         <p className="mt-6 text-xs text-muted-foreground">
           Check{' '}
-          <Link to={myTicketsPath} className="font-medium text-brand-green">
+          <Link to={myTicketsPath} className="font-medium text-brand">
             My tickets
           </Link>{' '}
           — it'll show up there as soon as it's confirmed

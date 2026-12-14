@@ -77,7 +77,7 @@ export function RefundRequestsTab() {
               <tr key={request._id} className="border-b border-border last:border-0">
                 <td className="px-4 py-3">
                   <Link to={`/admin/refunds/${request._id}`} className="flex items-center gap-2.5 font-medium text-foreground hover:underline">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-mint text-[10px] font-semibold text-brand-green">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-[10px] font-semibold text-brand">
                       {attendeeName.slice(0, 2).toUpperCase()}
                     </span>
                     {attendeeName}
@@ -92,7 +92,7 @@ export function RefundRequestsTab() {
                     <Button
                       type="button"
                       size="sm"
-                      className="bg-brand-green text-white hover:bg-brand-green/90"
+                      className="bg-brand text-white hover:bg-brand/90"
                       disabled={approveRefund.isPending}
                       onClick={() => handleApprove(request)}
                     >

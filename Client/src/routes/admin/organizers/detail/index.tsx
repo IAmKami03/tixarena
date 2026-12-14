@@ -66,14 +66,14 @@ export default function AdminOrganizerDetail() {
 
   return (
     <div className="mx-auto max-w-4xl pb-20">
-      <Link to="/admin/organizers" className="flex items-center gap-1 text-xs font-medium text-brand-green">
+      <Link to="/admin/organizers" className="flex items-center gap-1 text-xs font-medium text-brand">
         <ArrowLeft className="size-3.5" />
         Back to organizer
       </Link>
 
       <div className="mt-2 flex items-center gap-3">
         <h1 className="text-2xl font-bold text-foreground">{name}</h1>
-        <Badge className={organizer.isSuspended ? 'bg-destructive/10 text-destructive' : 'bg-brand-mint text-brand-green'}>
+        <Badge className={organizer.isSuspended ? 'bg-destructive/10 text-destructive' : 'bg-brand-soft text-brand'}>
           {organizer.isSuspended ? 'SUSPENDED' : 'VERIFIED'}
         </Badge>
       </div>
@@ -172,7 +172,7 @@ export default function AdminOrganizerDetail() {
               <Button
                 type="button"
                 variant={organizer.isSuspended ? undefined : 'destructive'}
-                className={organizer.isSuspended ? 'bg-brand-green text-white hover:bg-brand-green/90' : undefined}
+                className={organizer.isSuspended ? 'bg-brand text-white hover:bg-brand/90' : undefined}
                 loading={suspendOrganizer.isPending || unsuspendOrganizer.isPending}
                 onClick={handleToggleSuspend}
               >

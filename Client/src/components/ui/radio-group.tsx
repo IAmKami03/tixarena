@@ -13,7 +13,7 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
       data-slot="radio-group-item"
       className={cn(
         'flex size-4 shrink-0 items-center justify-center rounded-full border border-border bg-background transition-colors',
-        'data-[checked]:border-brand-green data-[checked]:bg-brand-green',
+        'data-[checked]:border-brand data-[checked]:bg-brand',
         className
       )}
       {...props}

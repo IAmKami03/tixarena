@@ -73,7 +73,7 @@ export default function ResetPassword() {
         <h1 className="mt-6 text-2xl font-bold text-foreground">Missing verification</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Start from{' '}
-          <Link to="/auth/forgot-password" className="font-medium text-brand-green">
+          <Link to="/auth/forgot-password" className="font-medium text-brand">
             Reset password
           </Link>{' '}
           so we can confirm it's really you.
@@ -119,11 +119,11 @@ export default function ResetPassword() {
           text="Reset password"
           type="submit"
           loading={mutation.isPending}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
       </form>
 
-      <Link to="/auth/login" className="mt-5 block text-center text-sm font-medium text-brand-green">
+      <Link to="/auth/login" className="mt-5 block text-center text-sm font-medium text-brand">
         Back to Sign in
       </Link>
     </>

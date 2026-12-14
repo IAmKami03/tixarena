@@ -61,7 +61,7 @@ export function NotificationBell({ className }: { className?: string }) {
             <button
               type="button"
               onClick={() => markAllRead.mutate()}
-              className="flex items-center gap-1 text-xs font-medium text-brand-green hover:underline"
+              className="flex items-center gap-1 text-xs font-medium text-brand hover:underline"
             >
               <CheckCheck className="size-3.5" />
               Mark all read
@@ -84,10 +84,10 @@ export function NotificationBell({ className }: { className?: string }) {
                 onClick={() => handleClick(notification)}
                 className={cn(
                   'flex w-full items-start gap-2.5 border-b border-border px-4 py-3 text-left last:border-0 hover:bg-muted',
-                  !notification.read && 'bg-brand-mint/40'
+                  !notification.read && 'bg-brand-soft/40'
                 )}
               >
-                {!notification.read && <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-green" />}
+                {!notification.read && <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />}
                 <div className={cn('min-w-0 flex-1', notification.read && 'pl-[14px]')}>
                   <p className="text-sm font-medium text-foreground">{notification.title}</p>
                   <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{notification.message}</p>

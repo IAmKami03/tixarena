@@ -32,7 +32,7 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <Plus className="size-4 shrink-0 text-brand-green transition-transform duration-200" />
+        <Plus className="size-4 shrink-0 text-brand transition-transform duration-200" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

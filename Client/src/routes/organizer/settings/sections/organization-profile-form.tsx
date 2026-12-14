@@ -67,7 +67,7 @@ export function OrganizationProfileForm({ profile }: { profile: OrganizerProfile
           </div>
         </div>
 
-        <Button type="submit" disabled={saveProfile.isPending} className="w-fit bg-brand-green text-white hover:bg-brand-green/90">
+        <Button type="submit" disabled={saveProfile.isPending} className="w-fit bg-brand text-white hover:bg-brand/90">
           {saveProfile.isPending ? 'Saving…' : 'Save changes'}
         </Button>
       </form>

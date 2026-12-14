@@ -16,7 +16,7 @@ interface SeoProps {
   url?: string
 }
 
-export const SITE_NAME = 'Eventra'
+export const SITE_NAME = 'TixArena'
 
 export function Seo({ title, description, image, url }: SeoProps) {
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME

@@ -36,7 +36,7 @@ export default function VerifyResetCode() {
         <h1 className="mt-6 text-2xl font-bold text-foreground">Missing email</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Start from{' '}
-          <Link to="/auth/forgot-password" className="font-medium text-brand-green">
+          <Link to="/auth/forgot-password" className="font-medium text-brand">
             Reset password
           </Link>{' '}
           so we know which account this code belongs to.
@@ -62,7 +62,7 @@ export default function VerifyResetCode() {
           text="Continue"
           type="submit"
           disabled={otp.length !== 6}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
       </form>
 
@@ -72,13 +72,13 @@ export default function VerifyResetCode() {
           type="button"
           onClick={() => resendMutation.mutate()}
           disabled={resendMutation.isPending}
-          className="font-medium text-brand-green disabled:opacity-50"
+          className="font-medium text-brand disabled:opacity-50"
         >
           {resendMutation.isPending ? 'Sending…' : 'Resend code'}
         </button>
       </p>
 
-      <Link to="/auth/login" className="mt-5 block text-center text-sm font-medium text-brand-green">
+      <Link to="/auth/login" className="mt-5 block text-center text-sm font-medium text-brand">
         Back to Sign in
       </Link>
     </>

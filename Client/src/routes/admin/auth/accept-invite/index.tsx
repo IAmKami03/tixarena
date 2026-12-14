@@ -92,7 +92,7 @@ export default function AcceptAdminInvite() {
     <>
       <h1 className="text-2xl font-bold text-foreground">Set up your account</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        You've been invited to Eventra's admin team as <span className="font-medium text-foreground">{email}</span>. Enter the
+        You've been invited to TixArena's admin team as <span className="font-medium text-foreground">{email}</span>. Enter the
         code from your invite email and choose a password to get started.
       </p>
 
@@ -131,7 +131,7 @@ export default function AcceptAdminInvite() {
           text="Set up account"
           type="submit"
           loading={mutation.isPending}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
       </form>
 
@@ -141,13 +141,13 @@ export default function AcceptAdminInvite() {
           type="button"
           onClick={() => resendMutation.mutate()}
           disabled={resendMutation.isPending}
-          className="font-medium text-brand-green disabled:opacity-50"
+          className="font-medium text-brand disabled:opacity-50"
         >
           {resendMutation.isPending ? 'Sending…' : 'Resend code'}
         </button>
       </p>
 
-      <Link to="/admin/auth/login" className="mt-5 block text-center text-sm font-medium text-brand-green">
+      <Link to="/admin/auth/login" className="mt-5 block text-center text-sm font-medium text-brand">
         Back to Sign in
       </Link>
     </>

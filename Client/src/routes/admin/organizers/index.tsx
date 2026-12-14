@@ -23,7 +23,7 @@ export default function AdminOrganizers() {
 
   return (
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Manage</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Manage</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Organizers</h1>
       <p className="mt-1 text-sm text-muted-foreground">Event organizer accounts, their verification status and performance.</p>
 
@@ -75,7 +75,7 @@ export default function AdminOrganizers() {
                     <tr key={organizer._id} className="border-b border-border last:border-0">
                       <td className="px-4 py-3">
                         <Link to={`/admin/organizers/${organizer._id}`} className="flex items-center gap-2.5 font-medium text-foreground hover:underline">
-                          <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-mint text-[10px] font-semibold text-brand-green">
+                          <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-[10px] font-semibold text-brand">
                             {name.slice(0, 2).toUpperCase()}
                           </span>
                           <span>
@@ -90,7 +90,7 @@ export default function AdminOrganizers() {
                       <td className="px-4 py-3">
                         <Badge
                           className={cn(
-                            status === 'VERIFIED' && 'bg-brand-mint text-brand-green',
+                            status === 'VERIFIED' && 'bg-brand-soft text-brand',
                             status === 'PENDING' && 'bg-amber-100 text-amber-700',
                             status === 'SUSPENDED' && 'bg-destructive/10 text-destructive'
                           )}

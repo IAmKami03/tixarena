@@ -107,7 +107,7 @@ export default function Login() {
           text="Sign in"
           type="submit"
           loading={mutation.isPending}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
 
         <div className="flex items-center justify-between text-sm">
@@ -115,13 +115,13 @@ export default function Login() {
             <Checkbox checked={rememberMe} onCheckedChange={() => setRememberMe(prev => !prev)} />
             Remember me
           </label>
-          <Link to="/auth/forgot-password" className="font-medium text-brand-green">
+          <Link to="/auth/forgot-password" className="font-medium text-brand">
             Forgot Password ?
           </Link>
         </div>
         <p className="text-center text-sm text-muted-foreground">
           Need to verify your email?{' '}
-          <Link to="/auth/resend-verification" className="font-medium text-brand-green">
+          <Link to="/auth/resend-verification" className="font-medium text-brand">
             Verify now
           </Link>
         </p>
@@ -146,7 +146,7 @@ export default function Login() {
 
       <p className="mt-5 text-center text-sm text-muted-foreground">
         Don't have an account?{' '}
-        <Link to="/auth/register" className="font-medium text-brand-green">
+        <Link to="/auth/register" className="font-medium text-brand">
           Sign up
         </Link>
       </p>

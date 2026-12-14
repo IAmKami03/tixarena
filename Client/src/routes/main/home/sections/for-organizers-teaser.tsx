@@ -10,10 +10,10 @@ const DASHBOARD_STATS = [
 
 export function ForOrganizersTeaser() {
   return (
-    <section className="bg-brand-mint">
+    <section className="bg-brand-soft">
       <div className="mx-auto grid max-w-6xl xl:max-w-[1320px] gap-10 px-5 py-16 sm:px-8 md:grid-cols-2 md:items-center">
         <div>
-          <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— For organizers</p>
+          <p className="text-xs font-medium tracking-wide text-brand uppercase">— For organizers</p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Selling tickets? Do it properly.
           </h2>
@@ -23,7 +23,7 @@ export function ForOrganizersTeaser() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/for-organizers">
-              <ActionBtn text="Start creating events" classname="bg-brand-green text-white hover:bg-brand-green/90" />
+              <ActionBtn text="Start creating events" classname="bg-brand text-white hover:bg-brand/90" />
             </Link>
             <Link to="/for-organizers">
               <ActionBtn text="See how it works" variant="outline" />
@@ -39,7 +39,7 @@ export function ForOrganizersTeaser() {
             <span className="size-2 rounded-full bg-red-400" />
             <span className="size-2 rounded-full bg-amber-400" />
             <span className="size-2 rounded-full bg-emerald-400" />
-            <span className="ml-3 truncate text-xs text-muted-foreground">eventra.com/dashboard</span>
+            <span className="ml-3 truncate text-xs text-muted-foreground">tixarena.com/dashboard</span>
           </div>
           <div className="p-5">
             <p className="text-sm font-medium text-foreground">Afrobeats Night Market — Sales</p>

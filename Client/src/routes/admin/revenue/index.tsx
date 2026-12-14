@@ -15,7 +15,7 @@ function downloadCsv(rows: { label: string; grossSales: number; commission: numb
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = 'eventra-revenue.csv'
+  link.download = 'tixarena-revenue.csv'
   link.click()
   URL.revokeObjectURL(url)
 }
@@ -34,7 +34,7 @@ export default function AdminRevenue() {
   const commissionPct = data.platformRevenue > 0 ? Math.round((data.commissionRevenue / data.platformRevenue) * 100) : 0
   const promotionPct = 100 - commissionPct
   const pieData = [
-    { name: 'Promotions', value: data.promotionRevenue, color: 'var(--brand-green)' },
+    { name: 'Promotions', value: data.promotionRevenue, color: 'var(--brand)' },
     { name: 'Commission (5%)', value: data.commissionRevenue, color: '#f59e0b' },
   ]
 
@@ -42,9 +42,9 @@ export default function AdminRevenue() {
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Platform</p>
+          <p className="text-xs font-medium tracking-wide text-brand uppercase">Platform</p>
           <h1 className="mt-1 text-2xl font-bold text-foreground">Revenue</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Where Eventra's earnings come from, over time.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Where TixArena's earnings come from, over time.</p>
         </div>
         <Button type="button" variant="outline" onClick={() => downloadCsv(data.monthlyBreakdown)}>
           <Download className="size-4" />
@@ -80,7 +80,7 @@ export default function AdminRevenue() {
               </div>
             </div>
             <div className="flex flex-col gap-2 text-sm">
-              <LegendRow color="var(--brand-green)" label="Promotions" pct={promotionPct} />
+              <LegendRow color="var(--brand)" label="Promotions" pct={promotionPct} />
               <LegendRow color="#f59e0b" label="Commission (5%)" pct={commissionPct} />
             </div>
           </div>

@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
  *
  * Icons are custom SVGs from /public (time.svg, bank.svg) rather than
  * lucide — plain <img> tags, so unlike lucide's icons they won't pick up
- * text-brand-green via currentColor; recolor the SVG file itself if it
+ * text-brand via currentColor; recolor the SVG file itself if it
  * needs to match.
  */
 export function AccountBanner({ profile, onDismiss }: { profile: OrganizerProfile | undefined; onDismiss: () => void }) {
@@ -53,17 +53,17 @@ export function AccountBanner({ profile, onDismiss }: { profile: OrganizerProfil
   if (!content) return null
 
   return (
-    <div className="mb-6 flex items-start justify-between gap-4 rounded-xl bg-brand-mint p-4">
+    <div className="mb-6 flex items-start justify-between gap-4 rounded-xl bg-brand-soft p-4">
       <div className="flex items-start gap-3">
         <img src={content.iconSrc} alt="" className="mt-0.5  w-[55px]h-[55px] shrink-0" />
         <div>
-          <p className="text-sm font-semibold text-brand-green">
+          <p className="text-sm font-semibold text-brand">
             {content.headline}{' '}
             <span className={cn('ml-1 rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide', content.tagClassName)}>
               {content.tag}
             </span>
           </p>
-          <p className="mt-0.5 text-sm text-brand-green/80">{content.message}</p>
+          <p className="mt-0.5 text-sm text-brand/80">{content.message}</p>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
@@ -73,7 +73,7 @@ export function AccountBanner({ profile, onDismiss }: { profile: OrganizerProfil
         >
           {content.actionLabel}
         </Link>
-        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="text-brand-green/60 hover:text-brand-green">
+        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="text-brand/60 hover:text-brand">
           <X className="size-4" />
         </button>
       </div>

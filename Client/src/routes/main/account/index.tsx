@@ -121,11 +121,11 @@ export default function Account() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— Account</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">— Account</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-foreground">Profile &amp; Settings</h1>
       <p className="mt-1 text-sm text-muted-foreground">Update your details, passwords, and how we reach you.</p>
 
-      <Card className="mt-6 flex-row items-center justify-between gap-4 bg-brand-mint/40 p-5">
+      <Card className="mt-6 flex-row items-center justify-between gap-4 bg-brand-soft/40 p-5">
         <div className="flex items-center gap-4">
           <div className="relative">
             <Avatar className="size-14">
@@ -207,7 +207,7 @@ export default function Account() {
             text="Save changes"
             type="submit"
             loading={updateProfile.isPending}
-            classname="w-fit bg-brand-green text-white hover:bg-brand-green/90"
+            classname="w-fit bg-brand text-white hover:bg-brand/90"
           />
         </form>
       </Card>
@@ -236,7 +236,7 @@ export default function Account() {
           <button
             type="button"
             onClick={() => toast.info('Order history page is coming soon')}
-            className="flex items-center gap-1 text-sm font-medium text-brand-green hover:underline"
+            className="flex items-center gap-1 text-sm font-medium text-brand hover:underline"
           >
             View order history <ChevronRight className="size-3.5" />
           </button>

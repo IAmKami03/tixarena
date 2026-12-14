@@ -42,7 +42,7 @@ export default function LocationStep() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 3 of 6</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 3 of 6</p>
       <h2 className="mt-1 text-xl font-bold text-foreground">Where is it?</h2>
       <p className="mt-1 text-sm text-muted-foreground">A physical venue or an online event.</p>
 
@@ -100,7 +100,7 @@ export default function LocationStep() {
               onChange={e => setDraft({ onlineJoinLink: e.target.value })}
             />
           </div>
-          <p className="rounded-lg bg-brand-mint p-3 text-xs text-brand-green">
+          <p className="rounded-lg bg-brand-soft p-3 text-xs text-brand">
             The join link is only revealed to attendees after they RSVP or buy
           </p>
         </div>
@@ -167,7 +167,7 @@ export default function LocationStep() {
               cardClassName="hidden"
             />
           ) : (
-            <div className="flex h-32 items-center justify-center rounded-xl bg-brand-mint text-sm text-brand-green">
+            <div className="flex h-32 items-center justify-center rounded-xl bg-brand-soft text-sm text-brand">
               <MapPin className="mr-2 size-4" />
               Enter an address and city to see the map
             </div>
@@ -183,7 +183,7 @@ export default function LocationStep() {
           text="Continue →"
           onClick={handleContinue}
           disabled={!isValid}
-          classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
         />
       </div>
     </>

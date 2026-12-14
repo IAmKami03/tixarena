@@ -55,7 +55,7 @@ export default function EventDetails() {
           This event may have been removed, isn't approved yet, or the link is out of date.
         </p>
         <Link to="/explore" className="mt-6 inline-block">
-          <ActionBtn text="Browse events" classname="bg-brand-green text-white hover:bg-brand-green/90" />
+          <ActionBtn text="Browse events" classname="bg-brand text-white hover:bg-brand/90" />
         </Link>
       </div>
     )
@@ -212,14 +212,14 @@ export default function EventDetails() {
               />
               <Card className="absolute bottom-4 left-4 max-w-xs gap-1 p-4">
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                  <MapPin className="size-4 text-brand-green" /> {event.location}
+                  <MapPin className="size-4 text-brand" /> {event.location}
                 </p>
                 <p className="text-xs text-muted-foreground">{event.address}</p>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 flex items-center gap-1 text-xs font-medium text-brand-green hover:underline"
+                  className="mt-1 flex items-center gap-1 text-xs font-medium text-brand hover:underline"
                 >
                   Open in Google Maps <ArrowUpRight className="size-3" />
                 </a>
@@ -239,7 +239,7 @@ export default function EventDetails() {
               <div>
                 <p className="flex items-center gap-1 text-sm font-semibold text-foreground">
                   {event.organizer.name}
-                  {event.organizer.verified && <span className="text-brand-green">✓</span>}
+                  {event.organizer.verified && <span className="text-brand">✓</span>}
                 </p>
                 <p className="text-xs text-muted-foreground">{event.organizer.verified ? 'Verified organizer' : 'Organizer'}</p>
               </div>
@@ -252,7 +252,7 @@ export default function EventDetails() {
               <ul className="mt-3 flex flex-col gap-2.5">
                 {event.goodToKnow.map(item => (
                   <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-green/10 text-[10px] text-brand-green">
+                    <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-brand/10 text-[10px] text-brand">
                       ✓
                     </span>
                     {item}

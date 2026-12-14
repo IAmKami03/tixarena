@@ -69,7 +69,7 @@ export default function OrganizerResetPassword() {
         <h1 className="mt-6 text-2xl font-bold text-foreground">Missing verification</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Start from{' '}
-          <Link to="/organizer/auth/forgot-password" className="font-medium text-brand-green">
+          <Link to="/organizer/auth/forgot-password" className="font-medium text-brand">
             Reset password
           </Link>{' '}
           so we can confirm it's really you.
@@ -113,11 +113,11 @@ export default function OrganizerResetPassword() {
           text="Reset password"
           type="submit"
           loading={mutation.isPending}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
       </form>
 
-      <Link to="/organizer/auth/login" className="mt-5 block text-center text-sm font-medium text-brand-green">
+      <Link to="/organizer/auth/login" className="mt-5 block text-center text-sm font-medium text-brand">
         Back to Sign in
       </Link>
     </>

@@ -41,7 +41,7 @@ export default function VerifyEmail() {
         <h1 className="mt-6 text-2xl font-bold text-foreground">Missing email</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           We couldn't tell which account to verify.{' '}
-          <Link to="/auth/register" className="font-medium text-brand-green">
+          <Link to="/auth/register" className="font-medium text-brand">
             Start over
           </Link>
           .
@@ -74,7 +74,7 @@ export default function VerifyEmail() {
           type="submit"
           loading={verifyMutation.isPending}
           disabled={otp.length !== 6}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
       </form>
 
@@ -84,7 +84,7 @@ export default function VerifyEmail() {
           type="button"
           onClick={() => resendMutation.mutate()}
           disabled={resendMutation.isPending}
-          className="font-medium text-brand-green disabled:opacity-50"
+          className="font-medium text-brand disabled:opacity-50"
         >
           {resendMutation.isPending ? 'Sending…' : 'Resend code'}
         </button>

@@ -43,7 +43,7 @@ export default function LocationMap({
 
       <Card className={cn('absolute max-w-xs gap-1 p-4', cardClassName)}>
         <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-          <MapPin className="size-4 text-brand-green" /> {name}
+          <MapPin className="size-4 text-brand" /> {name}
         </p>
         <p className="text-xs text-muted-foreground">{address}</p>
         {hours && <p className="text-xs text-muted-foreground">{hours}</p>}
@@ -51,7 +51,7 @@ export default function LocationMap({
           href={mapsUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-1 flex items-center gap-1 text-xs font-medium text-brand-green hover:underline"
+          className="mt-1 flex items-center gap-1 text-xs font-medium text-brand hover:underline"
         >
           {openLabel} {showOpenIcon && <ArrowUpRight className="size-3" />}
         </a>

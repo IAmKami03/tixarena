@@ -17,8 +17,8 @@ const TABS: { value: AdminEventsTab; label: string }[] = [
 ]
 
 const STATUS_STYLES: Record<string, string> = {
-  approved: 'bg-brand-mint text-brand-green',
-  postponed: 'bg-brand-mint text-brand-green',
+  approved: 'bg-brand-soft text-brand',
+  postponed: 'bg-brand-soft text-brand',
   pending_approval: 'bg-amber-100 text-amber-700',
   rejected: 'bg-destructive/10 text-destructive',
   removed: 'bg-destructive/10 text-destructive',
@@ -39,7 +39,7 @@ export default function AdminEvents() {
 
   return (
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Manage</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Manage</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Events</h1>
       <p className="mt-1 text-sm text-muted-foreground">Every event on the platform. Moderate or remove any of them.</p>
 
@@ -88,7 +88,7 @@ export default function AdminEvents() {
                   <tr key={event._id} className="border-b border-border last:border-0">
                     <td className="px-4 py-3">
                       <Link to={`/admin/events/${event._id}`} className="flex items-center gap-2.5 font-medium text-foreground hover:underline">
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-mint text-[10px] font-semibold text-brand-green">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-[10px] font-semibold text-brand">
                           {(event.title || '??').slice(0, 2).toUpperCase()}
                         </span>
                         {event.title || 'Untitled event'}
@@ -96,7 +96,7 @@ export default function AdminEvents() {
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">{event.organizer.organizerProfile?.businessName || event.organizer.fullname}</td>
                     <td className="px-4 py-3">
-                      <Badge variant="secondary" className={event.type === 'paid' ? 'bg-brand-mint text-brand-green' : 'bg-muted text-foreground'}>
+                      <Badge variant="secondary" className={event.type === 'paid' ? 'bg-brand-soft text-brand' : 'bg-muted text-foreground'}>
                         {event.type.toUpperCase()}
                       </Badge>
                     </td>

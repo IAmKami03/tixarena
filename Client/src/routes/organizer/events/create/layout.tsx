@@ -45,7 +45,7 @@ export default function CreateEventLayout() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Manage · Events</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Manage · Events</p>
       <div className="mt-1 flex items-center justify-between">
         <h1 className="text-2xl font-bold text-foreground">{isNew ? 'Create event' : 'Edit event'}</h1>
         <button
@@ -72,7 +72,7 @@ export default function CreateEventLayout() {
                     onClick={() => goToStep(s.path)}
                     className={cn(
                       'flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-sm font-semibold',
-                      isActive ? 'bg-brand-green text-white' : 'bg-muted text-muted-foreground'
+                      isActive ? 'bg-brand text-white' : 'bg-muted text-muted-foreground'
                     )}
                   >
                     {s.number}
@@ -82,9 +82,9 @@ export default function CreateEventLayout() {
                 <button
                   type="button"
                   onClick={() => goToStep(s.path)}
-                  className={cn('mb-6 flex-1 cursor-pointer rounded-lg px-3 py-2 text-left', isActive && 'bg-brand-mint')}
+                  className={cn('mb-6 flex-1 cursor-pointer rounded-lg px-3 py-2 text-left', isActive && 'bg-brand-soft')}
                 >
-                  <p className={cn('text-sm font-semibold', isActive ? 'text-brand-green' : 'text-foreground')}>{label}</p>
+                  <p className={cn('text-sm font-semibold', isActive ? 'text-brand' : 'text-foreground')}>{label}</p>
                   <p className="text-xs text-muted-foreground">{s.subtitle}</p>
                 </button>
               </li>

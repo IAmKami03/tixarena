@@ -50,7 +50,7 @@ export function FeatureShowcase({
         <ul className="mt-5 flex flex-col gap-3">
           {bullets.map((bullet) => (
             <li key={bullet} className="flex items-start gap-2.5 text-sm text-foreground">
-              <Check className="mt-0.5 size-4 shrink-0 text-brand-green" />
+              <Check className="mt-0.5 size-4 shrink-0 text-brand" />
               {bullet}
             </li>
           ))}

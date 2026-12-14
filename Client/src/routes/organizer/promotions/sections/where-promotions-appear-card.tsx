@@ -14,12 +14,12 @@ export function WherePromotionsAppearCard() {
       <div className="flex flex-col gap-3">
         {PLACEMENTS.map(item => (
           <div key={item.text} className="flex items-start gap-2.5">
-            <item.icon className="mt-0.5 size-4 shrink-0 text-brand-green" />
+            <item.icon className="mt-0.5 size-4 shrink-0 text-brand" />
             <p className="text-sm text-muted-foreground">{item.text}</p>
           </div>
         ))}
       </div>
-      <div className="rounded-lg bg-brand-mint p-3 text-xs text-brand-green">
+      <div className="rounded-lg bg-brand-soft p-3 text-xs text-brand">
         Only events that are already published and approved can be promoted. Drafts, pending, and rejected events
         aren't eligible.
       </div>

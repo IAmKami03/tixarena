@@ -50,14 +50,14 @@ function StatCard({
     <Card className="p-4">
       <div className="flex items-center justify-between">
         <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{label}</p>
-        <span className="flex size-7 items-center justify-center rounded-md bg-brand-mint text-brand-green">
+        <span className="flex size-7 items-center justify-center rounded-md bg-brand-soft text-brand">
           <Icon className="size-3.5" />
         </span>
       </div>
       <CountUp value={value} format={format} className="mt-2 block font-space text-2xl font-bold text-foreground" />
       {changePct !== undefined && changePct !== null ? (
         <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-          <span className={cn('flex items-center gap-0.5 font-medium', changePct >= 0 ? 'text-brand-green' : 'text-destructive')}>
+          <span className={cn('flex items-center gap-0.5 font-medium', changePct >= 0 ? 'text-brand' : 'text-destructive')}>
             {changePct >= 0 ? <TrendingUp className="size-3" /> : <TrendingDown className="size-3" />}
             {Math.abs(changePct)}%
           </span>

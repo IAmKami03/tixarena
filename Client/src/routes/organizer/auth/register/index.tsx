@@ -110,12 +110,12 @@ export default function OrganizerRegister() {
         <label className="flex items-start gap-2 text-sm text-muted-foreground">
           <Checkbox checked={agreedToTerms} onCheckedChange={() => setAgreedToTerms(prev => !prev)} className="mt-0.5" />
           <span>
-            I agree to Eventra's{' '}
-            <Link to="/terms" target="_blank" rel="noopener noreferrer" className="font-medium text-brand-green">
+            I agree to TixArena's{' '}
+            <Link to="/terms" target="_blank" rel="noopener noreferrer" className="font-medium text-brand">
               Terms of Service
             </Link>{' '}
             and{' '}
-            <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="font-medium text-brand-green">
+            <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="font-medium text-brand">
               Privacy Policy
             </Link>
             .
@@ -126,7 +126,7 @@ export default function OrganizerRegister() {
           text="Create Organizer Account"
           type="submit"
           loading={mutation.isPending}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
       </form>
 
@@ -155,7 +155,7 @@ export default function OrganizerRegister() {
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
         Already have an account?{' '}
-        <Link to="/organizer/auth/login" className="font-medium text-brand-green">
+        <Link to="/organizer/auth/login" className="font-medium text-brand">
           Sign in
         </Link>
       </p>

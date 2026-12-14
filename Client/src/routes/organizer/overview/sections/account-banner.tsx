@@ -40,19 +40,19 @@ export function AccountBanner({ profile, onDismiss }: { profile: OrganizerProfil
   if (!content) return null
 
   return (
-    <div className="mb-6 flex items-start justify-between gap-4 rounded-xl bg-brand-mint p-4">
+    <div className="mb-6 flex items-start justify-between gap-4 rounded-xl bg-brand-soft p-4">
       <div className="flex items-start gap-3">
         <span className={cn('mt-0.5 shrink-0 rounded px-2 py-0.5 text-[10px] font-semibold tracking-wide', content.tagClassName)}>
           {content.tag}
         </span>
-        <p className="text-sm text-brand-green">
+        <p className="text-sm text-brand">
           {profile.approvalStatus === 'pending' ? 'Your account is under review.' : 'Finish setting up your account.'}{' '}
-          <span className="text-brand-green/80">{content.message}</span>
+          <span className="text-brand/80">{content.message}</span>
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-3">
         {content.action}
-        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="text-brand-green/60 hover:text-brand-green">
+        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="text-brand/60 hover:text-brand">
           <X className="size-4" />
         </button>
       </div>

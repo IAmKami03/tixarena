@@ -34,8 +34,8 @@ export default function OnboardingSuccess() {
       </header>
 
       <div className="mx-auto flex max-w-md flex-col items-center px-6 py-24 text-center">
-        <div className="flex size-16 items-center justify-center rounded-full bg-brand-mint">
-          <div className="flex size-11 items-center justify-center rounded-full bg-brand-green">
+        <div className="flex size-16 items-center justify-center rounded-full bg-brand-soft">
+          <div className="flex size-11 items-center justify-center rounded-full bg-brand">
             <Check className="size-6 text-white" />
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function OnboardingSuccess() {
         <button
           type="button"
           onClick={() => navigate('/organizer/events')}
-          className="mt-6 flex h-11 items-center gap-2 rounded-lg bg-brand-green px-5 text-sm font-medium text-white hover:bg-brand-green/90"
+          className="mt-6 flex h-11 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white hover:bg-brand/90"
         >
           Go to dashboard →
         </button>

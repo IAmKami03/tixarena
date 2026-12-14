@@ -75,7 +75,7 @@ export function InviteAdminDialog() {
           <Button type="button" variant="outline" onClick={() => setOpen(false)}>
             Cancel
           </Button>
-          <Button type="button" className="bg-brand-green text-white hover:bg-brand-green/90" disabled={!isValid} loading={inviteAdmin.isPending} onClick={handleInvite}>
+          <Button type="button" className="bg-brand text-white hover:bg-brand/90" disabled={!isValid} loading={inviteAdmin.isPending} onClick={handleInvite}>
             Send invite
           </Button>
         </DialogFooter>

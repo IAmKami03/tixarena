@@ -51,7 +51,7 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith('/organizer/payouts')) return 'Payouts'
   if (pathname.startsWith('/organizer/promotions')) return 'Promotions'
   if (pathname.startsWith('/organizer/settings')) return 'Settings'
-  return 'Eventra'
+  return 'TixArena'
 }
 
 function initials(name: string) {
@@ -100,7 +100,7 @@ export function OrganizerDashboardShell({ user, children }: { user: SanitizedUse
       <aside className="hidden w-64 shrink-0 flex-col overflow-y-auto border-r border-border md:flex">
         <div className="flex items-center gap-2 px-5 py-5">
           <Logo />
-          <Badge className="bg-brand-mint text-brand-green">ORGANIZER</Badge>
+          <Badge className="bg-brand-soft text-brand">ORGANIZER</Badge>
         </div>
 
         <OrgSwitcherButton orgName={orgName} />
@@ -125,7 +125,7 @@ export function OrganizerDashboardShell({ user, children }: { user: SanitizedUse
                 <SheetTitle>
                   <Logo />
                 </SheetTitle>
-                <Badge className="bg-brand-mint text-brand-green">ORGANIZER</Badge>
+                <Badge className="bg-brand-soft text-brand">ORGANIZER</Badge>
               </SheetHeader>
 
               <OrgSwitcherButton orgName={orgName} />
@@ -144,15 +144,15 @@ export function OrganizerDashboardShell({ user, children }: { user: SanitizedUse
           <div className="flex items-center gap-3">
             <Link
               to="/organizer/events/create"
-              className="flex h-9 items-center gap-1.5 rounded-lg bg-brand-green px-3.5 text-sm font-medium text-white hover:bg-brand-green/90"
+              className="flex h-9 items-center gap-1.5 rounded-lg bg-brand px-3.5 text-sm font-medium text-white hover:bg-brand/90"
             >
               <Plus className="size-4" />
               Create event
             </Link>
             <NotificationBell />
-            <Avatar className="size-9 bg-brand-mint">
+            <Avatar className="size-9 bg-brand-soft">
               <AvatarImage src={user.avatarUrl} alt={user.fullname} />
-              <AvatarFallback className="bg-brand-mint text-sm font-semibold text-brand-green">
+              <AvatarFallback className="bg-brand-soft text-sm font-semibold text-brand">
                 {initials(user.fullname)}
               </AvatarFallback>
             </Avatar>
@@ -183,7 +183,7 @@ function OrgSwitcherButton({ orgName }: { orgName: string }) {
       type="button"
       className="mx-3 flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-left hover:bg-muted"
     >
-      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-semibold text-white">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">
         {initials(orgName)}
       </span>
       <span className="flex-1 truncate text-sm font-medium text-foreground">{orgName}</span>
@@ -230,7 +230,7 @@ function SidebarItem({ item, inSheet }: { item: NavItem; inSheet?: boolean }) {
       {isActive && (
         <motion.span
           layoutId={pillLayoutId}
-          className="absolute inset-0 rounded-lg bg-brand-mint"
+          className="absolute inset-0 rounded-lg bg-brand-soft"
           transition={{ type: 'spring', stiffness: 500, damping: 35 }}
         />
       )}
@@ -241,7 +241,7 @@ function SidebarItem({ item, inSheet }: { item: NavItem; inSheet?: boolean }) {
 
   const linkClassName = cn(
     'relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-    isActive ? 'text-brand-green' : 'text-foreground hover:bg-muted'
+    isActive ? 'text-brand' : 'text-foreground hover:bg-muted'
   )
 
   // Inside the mobile Sheet, tapping a nav item should close the sheet too

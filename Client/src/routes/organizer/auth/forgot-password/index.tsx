@@ -32,7 +32,7 @@ export default function OrganizerForgotPassword() {
   if (sentTo) {
     return (
       <>
-        <div className="mt-6 flex size-10 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">
+        <div className="mt-6 flex size-10 items-center justify-center rounded-full bg-brand/10 text-brand">
           <MailCheck className="size-5" />
         </div>
         <h1 className="mt-4 text-2xl font-bold text-foreground">Check your email</h1>
@@ -45,16 +45,16 @@ export default function OrganizerForgotPassword() {
           text="Enter code"
           type="button"
           onClick={() => navigate(`/organizer/auth/verify-reset-code?email=${encodeURIComponent(sentTo)}`)}
-          classname="mt-6 w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="mt-6 w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
         <p className="mt-3 text-center text-sm text-muted-foreground">
           Didn't get it?{' '}
-          <button type="button" onClick={() => mutation.mutate({ email: sentTo })} className="font-medium text-brand-green">
+          <button type="button" onClick={() => mutation.mutate({ email: sentTo })} className="font-medium text-brand">
             Resend code
           </button>
         </p>
 
-        <Link to="/organizer/auth/login" className="mt-5 block text-center text-sm font-medium text-brand-green">
+        <Link to="/organizer/auth/login" className="mt-5 block text-center text-sm font-medium text-brand">
           Back to Sign in
         </Link>
       </>
@@ -83,11 +83,11 @@ export default function OrganizerForgotPassword() {
           text="Send Reset Code"
           type="submit"
           loading={mutation.isPending}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
       </form>
 
-      <Link to="/organizer/auth/login" className="mt-5 block text-center text-sm font-medium text-brand-green">
+      <Link to="/organizer/auth/login" className="mt-5 block text-center text-sm font-medium text-brand">
         Back to Sign in
       </Link>
     </>

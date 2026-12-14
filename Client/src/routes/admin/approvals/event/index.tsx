@@ -66,7 +66,7 @@ export default function AdminEventReview() {
 
   return (
     <div className="mx-auto max-w-4xl pb-20">
-      <Link to="/admin/approvals" className="flex items-center gap-1 text-xs font-medium text-brand-green">
+      <Link to="/admin/approvals" className="flex items-center gap-1 text-xs font-medium text-brand">
         <ArrowLeft className="size-3.5" />
         Back to Approvals
       </Link>
@@ -128,7 +128,7 @@ export default function AdminEventReview() {
           <div className="rounded-xl border border-border bg-card p-5">
             <p className="text-sm font-semibold text-foreground">Organizer</p>
             <div className="mt-3 flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-brand-mint text-xs font-semibold text-brand-green">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-brand-soft text-xs font-semibold text-brand">
                 {organizerName.slice(0, 2).toUpperCase()}
               </span>
               <div>
@@ -166,7 +166,7 @@ export default function AdminEventReview() {
             <Button type="button" variant="outline" onClick={() => setIsRejecting(true)}>
               Reject
             </Button>
-            <Button type="button" className="bg-brand-green text-white hover:bg-brand-green/90" loading={approveEvent.isPending} onClick={handleApprove}>
+            <Button type="button" className="bg-brand text-white hover:bg-brand/90" loading={approveEvent.isPending} onClick={handleApprove}>
               ✓ Approve event
             </Button>
           </div>

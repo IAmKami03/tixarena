@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { Input } from '@/components/ui/input'
 import ActionBtn from '@/components/ui/action-btn'
 import { SITE_NAME } from '@/components/seo'
-import { Logo } from './logo'
+import { Logo, Wordmark } from './logo'
 
 const FOOTER_COLUMNS = [
   {
@@ -37,7 +37,7 @@ const FOOTER_COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-brand-mint">
+    <footer className="relative overflow-hidden bg-brand-soft">
       {/* Newsletter strip */}
       <div className="border-b border-black/5 dark:border-white/10">
         <div className="mx-auto flex max-w-6xl xl:max-w-[1320px] flex-col items-start justify-between gap-4 px-5 py-10 sm:flex-row sm:items-center sm:px-8">
@@ -50,11 +50,11 @@ export function Footer() {
             </p>
           </div>
           <form className="flex w-full max-w-md gap-2 sm:w-auto" onSubmit={e => e.preventDefault()}>
-            <Input type="email" placeholder="eventra@gmail.com" className="h-10 bg-background" />
+            <Input type="email" placeholder="you@email.com" className="h-10 bg-background" />
             <ActionBtn
               type="submit"
               text="Subscribe"
-              classname="h-10 shrink-0 bg-brand-green text-white hover:bg-brand-green/90"
+              classname="h-10 shrink-0 bg-brand text-white hover:bg-brand/90"
             />
           </form>
         </div>
@@ -97,14 +97,9 @@ export function Footer() {
       {/* Decorative oversized wordmark */}
       <div
         aria-hidden
-        className="pointer-events-none relative bottom-[-2rem] flex items-center justify-center gap-4 select-none text-center text-[16vw] leading-none font-bold whitespace-nowrap text-brand-green/10 sm:bottom-[-6rem] sm:-mt-10"
+        className="pointer-events-none relative bottom-[-2rem] flex items-center justify-center gap-4 select-none text-center text-[16vw] leading-none font-bold whitespace-nowrap text-brand/10 sm:bottom-[-6rem] sm:-mt-10"
       >
-        <img 
-          src="/logo.svg" 
-          alt="" 
-          className="w-full max-w-64 opacity-10"
-        />
-        {SITE_NAME}
+        <Wordmark mono />
       </div>
     </footer>
   )

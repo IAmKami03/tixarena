@@ -81,7 +81,7 @@ export default function TrackTickets() {
   if (isVerified) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— Track your tickets</p>
+        <p className="text-xs font-medium tracking-wide text-brand uppercase">— Track your tickets</p>
         <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-foreground">Your tickets</h1>
 
         <div className="mt-8 flex flex-col gap-10">
@@ -115,7 +115,7 @@ export default function TrackTickets() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— Track your tickets</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">— Track your tickets</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground">Find your tickets</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Bought or reserved without an account? Enter the email you used and we'll send you a code to view and manage
@@ -142,12 +142,12 @@ export default function TrackTickets() {
             loading={requestAccess.isPending}
             disabled={!email.trim()}
             onClick={handleSendCode}
-            classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+            classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
           />
         </div>
       ) : (
         <div className="mt-6 flex flex-col gap-4">
-          <div className="flex items-start gap-3 rounded-xl bg-brand-mint p-4 text-sm text-brand-green">
+          <div className="flex items-start gap-3 rounded-xl bg-brand-soft p-4 text-sm text-brand">
             <MailCheck className="mt-0.5 size-4 shrink-0" />
             <p>
               If <span className="font-medium">{email}</span> has any tickets, a 6-digit code is on its way. Enter it
@@ -162,14 +162,14 @@ export default function TrackTickets() {
             loading={verifyAccess.isPending}
             disabled={otp.length !== 6}
             onClick={handleVerify}
-            classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+            classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
           />
 
           <button
             type="button"
             onClick={handleSendCode}
             disabled={requestAccess.isPending}
-            className="text-center text-sm font-medium text-brand-green disabled:opacity-50"
+            className="text-center text-sm font-medium text-brand disabled:opacity-50"
           >
             Resend code
           </button>

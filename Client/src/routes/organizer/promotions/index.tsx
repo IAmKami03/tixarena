@@ -33,7 +33,7 @@ export default function OrganizerPromotions() {
         <AccountBanner profile={user.organizerProfile} onDismiss={() => setBannerDismissed(true)} />
       )}
 
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Grow</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Grow</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Promotions</h1>
       <p className="mt-1 text-sm text-muted-foreground">Promote an event for a featured spot and more reach.</p>
 

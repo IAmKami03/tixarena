@@ -50,14 +50,14 @@ export function FlagsTab() {
                   to={`/admin/reports/flags/${flag.targetType === 'event' ? 'events' : 'organizers'}/${flag.targetId}`}
                   className="flex items-center gap-2.5 font-medium text-foreground hover:underline"
                 >
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-mint text-[10px] font-semibold text-brand-green">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-[10px] font-semibold text-brand">
                     {flag.subject.slice(0, 2).toUpperCase()}
                   </span>
                   {flag.subject}
                 </Link>
               </td>
               <td className="px-4 py-3">
-                <Badge className={flag.targetType === 'event' ? 'bg-brand-mint text-brand-green' : 'bg-amber-100 text-amber-700'}>
+                <Badge className={flag.targetType === 'event' ? 'bg-brand-soft text-brand' : 'bg-amber-100 text-amber-700'}>
                   {flag.targetType.toUpperCase()}
                 </Badge>
               </td>

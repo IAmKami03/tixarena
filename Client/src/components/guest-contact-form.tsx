@@ -16,7 +16,7 @@ export function GuestContactForm({ value, onChange }: { value: GuestContact; onC
       <p className="text-sm font-medium text-foreground">Continuing without an account</p>
       <p className="-mt-2 text-xs text-muted-foreground">
         We'll send your ticket here. You can{' '}
-        <Link to="/auth/login" className="font-medium text-brand-green">
+        <Link to="/auth/login" className="font-medium text-brand">
           sign in
         </Link>{' '}
         instead if you'd rather manage tickets from an account.

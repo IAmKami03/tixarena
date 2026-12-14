@@ -17,7 +17,7 @@ export default function TypeStep() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 1 of 6</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 1 of 6</p>
       <h2 className="mt-1 text-xl font-bold text-foreground">What kind of events ?</h2>
       <p className="mt-1 text-sm text-muted-foreground">This shapes the rest of the set up so pick carefully</p>
 
@@ -27,14 +27,14 @@ export default function TypeStep() {
           onClick={() => setDraft({ type: 'paid' })}
           className={cn(
             'rounded-xl border p-5 text-left transition-colors',
-            draft.type === 'paid' ? 'border-brand-green bg-brand-mint' : 'border-border hover:border-brand-green/50'
+            draft.type === 'paid' ? 'border-brand bg-brand-soft' : 'border-border hover:border-brand/50'
           )}
         >
           <span className="flex size-9 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
             <Ticket className="size-4" />
           </span>
           <p className="mt-3 font-semibold text-foreground">Paid event</p>
-          <p className="mt-1 text-sm text-muted-foreground">Sell tickets in one or more types. Eventra takes 5% per ticket</p>
+          <p className="mt-1 text-sm text-muted-foreground">Sell tickets in one or more types. TixArena takes 5% per ticket</p>
         </button>
 
         <button
@@ -42,7 +42,7 @@ export default function TypeStep() {
           onClick={() => setDraft({ type: 'free' })}
           className={cn(
             'rounded-xl border p-5 text-left transition-colors',
-            draft.type === 'free' ? 'border-brand-green bg-brand-mint' : 'border-border hover:border-brand-green/50'
+            draft.type === 'free' ? 'border-brand bg-brand-soft' : 'border-border hover:border-brand/50'
           )}
         >
           <span className="flex size-9 items-center justify-center rounded-lg bg-foreground text-background">
@@ -58,7 +58,7 @@ export default function TypeStep() {
           text="Continue →"
           onClick={handleContinue}
           disabled={!draft.type}
-          classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
         />
       </div>
     </>

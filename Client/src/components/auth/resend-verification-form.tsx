@@ -61,11 +61,11 @@ export function ResendVerificationForm({ verifyEmailPath, loginPath }: { verifyE
           text="Send code"
           type="submit"
           loading={mutation.isPending}
-          classname="w-full h-11 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="w-full h-11 bg-brand text-white hover:bg-brand/90"
         />
       </form>
 
-      <Link to={loginPath} className="mt-5 block text-center text-sm font-medium text-brand-green">
+      <Link to={loginPath} className="mt-5 block text-center text-sm font-medium text-brand">
         Back to Sign in
       </Link>
     </>

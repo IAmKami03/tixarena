@@ -17,7 +17,7 @@ const numberFormatter = new Intl.NumberFormat('en-NG')
 const nairaFormatter = new Intl.NumberFormat('en-NG', { notation: 'compact', maximumFractionDigits: 1 })
 
 const STATUS_BADGE_STYLES: Record<EventDisplayStatus, string> = {
-  live: 'bg-brand-mint text-brand-green',
+  live: 'bg-brand-soft text-brand',
   sold_out: 'bg-foreground text-background',
   draft: 'bg-muted text-muted-foreground',
   past: 'bg-muted text-muted-foreground',
@@ -67,7 +67,7 @@ export default function OrganizerEvents() {
 
   return (
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Manage</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Manage</p>
       <div className="mt-1 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Events</h1>
@@ -75,7 +75,7 @@ export default function OrganizerEvents() {
         </div>
         <Link
           to="/organizer/events/create"
-          className="flex h-10 items-center gap-1.5 rounded-lg bg-brand-green px-4 text-sm font-medium text-white hover:bg-brand-green/90"
+          className="flex h-10 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-medium text-white hover:bg-brand/90"
         >
           <Plus className="size-4" />
           Create Event
@@ -110,7 +110,7 @@ export default function OrganizerEvents() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="mt-6 flex flex-col items-center rounded-xl border border-border py-16 text-center">
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-mint text-brand-green">
+          <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
             <Diamond className="size-6" />
           </span>
           <p className="mt-4 text-lg font-semibold text-foreground">No Events here</p>
@@ -157,7 +157,7 @@ export default function OrganizerEvents() {
                         {event.startDate ? dateFormatter.format(new Date(event.startDate)) : '--'}
                       </td>
                       <td className="px-4 py-3">
-                        <Badge className={event.type === 'free' ? 'bg-brand-mint text-brand-green' : 'bg-muted text-foreground'}>
+                        <Badge className={event.type === 'free' ? 'bg-brand-soft text-brand' : 'bg-muted text-foreground'}>
                           {event.type === 'free' ? 'Free' : 'Paid'}
                         </Badge>
                       </td>
@@ -231,7 +231,7 @@ export default function OrganizerEvents() {
                     <div>
                       <p className="text-[10px] tracking-wide text-muted-foreground uppercase">Status</p>
                       <div className="mt-0.5 flex gap-1.5">
-                        <Badge className={event.type === 'free' ? 'bg-brand-mint text-brand-green' : 'bg-muted text-foreground'}>
+                        <Badge className={event.type === 'free' ? 'bg-brand-soft text-brand' : 'bg-muted text-foreground'}>
                           {event.type === 'free' ? 'Free' : 'Paid'}
                         </Badge>
                         <Badge className={STATUS_BADGE_STYLES[displayStatus]}>{STATUS_LABEL[displayStatus]}</Badge>

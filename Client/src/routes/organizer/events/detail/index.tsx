@@ -16,7 +16,7 @@ const numberFormatter = new Intl.NumberFormat('en-NG')
 const nairaFormatter = new Intl.NumberFormat('en-NG', { notation: 'compact', maximumFractionDigits: 1 })
 
 const STATUS_BADGE_STYLES: Record<EventDisplayStatus, string> = {
-  live: 'bg-brand-mint text-brand-green',
+  live: 'bg-brand-soft text-brand',
   sold_out: 'bg-foreground text-background',
   draft: 'bg-muted text-muted-foreground',
   past: 'bg-muted text-muted-foreground',
@@ -27,7 +27,7 @@ const STATUS_BADGE_STYLES: Record<EventDisplayStatus, string> = {
 }
 
 const ATTENDEE_STATUS_STYLES: Record<string, string> = {
-  checked_in: 'bg-brand-mint text-brand-green',
+  checked_in: 'bg-brand-soft text-brand',
   valid: 'bg-muted text-muted-foreground',
   cancelled: 'bg-destructive/10 text-destructive',
   refunded: 'bg-destructive/10 text-destructive',
@@ -90,7 +90,7 @@ export default function OrganizerEventDetail() {
           <h1 className="text-2xl font-bold text-foreground">{event.title || 'Untitled event'}</h1>
           <div className="mt-2 flex items-center gap-2">
             <Badge className={STATUS_BADGE_STYLES[displayStatus]}>{STATUS_LABEL[displayStatus]}</Badge>
-            <Badge className={event.type === 'free' ? 'bg-brand-mint text-brand-green' : 'bg-muted text-foreground'}>
+            <Badge className={event.type === 'free' ? 'bg-brand-soft text-brand' : 'bg-muted text-foreground'}>
               {event.type === 'free' ? 'Free' : 'Paid'}
             </Badge>
             {event.category && <span className="text-sm text-muted-foreground">{event.category}</span>}
@@ -112,7 +112,7 @@ export default function OrganizerEventDetail() {
           >
             Share
           </Button>
-          <Button type="button" onClick={() => navigate(`/organizer/event/${event._id}/type`)} className="bg-brand-green text-white hover:bg-brand-green/90">
+          <Button type="button" onClick={() => navigate(`/organizer/event/${event._id}/type`)} className="bg-brand text-white hover:bg-brand/90">
             Edit event
           </Button>
         </div>
@@ -147,7 +147,7 @@ export default function OrganizerEventDetail() {
             <button
               type="button"
               onClick={() => navigate(`/organizer/event/${event._id}/tickets`)}
-              className="text-xs font-medium text-brand-green"
+              className="text-xs font-medium text-brand"
             >
               Edit
             </button>
@@ -204,7 +204,7 @@ export default function OrganizerEventDetail() {
             <button
               type="button"
               onClick={() => navigate(`/organizer/attendees?event=${event._id}`)}
-              className="text-xs font-medium text-brand-green"
+              className="text-xs font-medium text-brand"
             >
               View all
             </button>
@@ -215,7 +215,7 @@ export default function OrganizerEventDetail() {
             <ul className="mt-3 flex flex-col gap-3">
               {data.recentAttendees.map(attendee => (
                 <li key={attendee._id} className="flex items-center gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-mint text-xs font-semibold text-brand-green">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand">
                     {attendee.attendeeName
                       .split(' ')
                       .slice(0, 2)
@@ -248,7 +248,7 @@ export default function OrganizerEventDetail() {
               <p className="mt-2 text-sm text-muted-foreground">
                 This event is not promoted yet. Boost it for a featured spot on homepage and explore.
               </p>
-              <Button type="button" className="mt-3 bg-brand-green text-white hover:bg-brand-green/90" onClick={() => navigate(`/organizer/promotions?event=${event._id}`)}>
+              <Button type="button" className="mt-3 bg-brand text-white hover:bg-brand/90" onClick={() => navigate(`/organizer/promotions?event=${event._id}`)}>
                 Promote event
               </Button>
             </>

@@ -14,7 +14,7 @@ const routes = [
         ErrorBoundary: ErrorBoundary,
         handle: {
             seo: {
-                title: "Eventra",
+                title: "TixArena",
                 description: "Event management platform for organizers and attendees.",
 
             }
@@ -130,7 +130,7 @@ const routes = [
                         handle: {
                             seo: {
                                 title: "Contact",
-                                description: "Get in touch with the Eventra team.",
+                                description: "Get in touch with the TixArena team.",
                             }
                         },
                         lazy: async () => {
@@ -156,7 +156,7 @@ const routes = [
                         handle: {
                             seo: {
                                 title: "Terms of Service",
-                                description: "The terms that govern using Eventra.",
+                                description: "The terms that govern using TixArena.",
                             }
                         },
                         lazy: async () => {
@@ -169,7 +169,7 @@ const routes = [
                         handle: {
                             seo: {
                                 title: "Privacy Policy",
-                                description: "How Eventra collects, uses, and protects your data.",
+                                description: "How TixArena collects, uses, and protects your data.",
                             }
                         },
                         lazy: async () => {
@@ -330,7 +330,7 @@ const routes = [
                         path: "register",
                         handle: {
                             seo: {
-                                title: "Sell tickets with Eventra",
+                                title: "Sell tickets with TixArena",
                                 description: "Create an organizer account and start selling tickets.",
                             }
                         },
@@ -367,7 +367,7 @@ const routes = [
                         handle: {
                             seo: {
                                 title: "Organizer sign in",
-                                description: "Sign in to manage your events on Eventra.",
+                                description: "Sign in to manage your events on TixArena.",
                             }
                         },
                         lazy: async () => {
@@ -773,7 +773,7 @@ const routes = [
                     {
                         path: "login",
                         handle: {
-                            seo: { title: "Admin sign in", description: "Sign in to the Eventra admin console." }
+                            seo: { title: "Admin sign in", description: "Sign in to the TixArena admin console." }
                         },
                         lazy: async () => {
                             const { default: Component } = await import("@/routes/admin/auth/login");
@@ -783,7 +783,7 @@ const routes = [
                     {
                         path: "accept-invite",
                         handle: {
-                            seo: { title: "Set up your account", description: "Accept your invite to Eventra's admin console." }
+                            seo: { title: "Set up your account", description: "Accept your invite to TixArena's admin console." }
                         },
                         lazy: async () => {
                             const { default: Component } = await import("@/routes/admin/auth/accept-invite");
@@ -918,7 +918,7 @@ const routes = [
                     {
                         path: "revenue",
                         handle: {
-                            seo: { title: "Revenue", description: "Where Eventra's earnings come from, over time." }
+                            seo: { title: "Revenue", description: "Where TixArena's earnings come from, over time." }
                         },
                         lazy: async () => {
                             const { default: Component } = await import("@/routes/admin/revenue");

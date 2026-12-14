@@ -66,7 +66,7 @@ export function PostponeEventDialog({
           <DialogDescription>Existing tickets stay valid for the new date — no refunds happen automatically.</DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-start gap-2.5 rounded-lg bg-brand-mint p-3 text-sm text-brand-green">
+        <div className="flex items-start gap-2.5 rounded-lg bg-brand-soft p-3 text-sm text-brand">
           <CalendarClock className="mt-0.5 size-4 shrink-0" />
           <p>Attendees who can't make the new date can still request a refund themselves from My Tickets.</p>
         </div>
@@ -115,7 +115,7 @@ export function PostponeEventDialog({
           <Button variant="outline" onClick={() => handleClose(false)}>
             Never mind
           </Button>
-          <Button disabled={!newDateTime} loading={postponeEvent.isPending} onClick={handleConfirm} className="bg-brand-green text-white hover:bg-brand-green/90">
+          <Button disabled={!newDateTime} loading={postponeEvent.isPending} onClick={handleConfirm} className="bg-brand text-white hover:bg-brand/90">
             Postpone event
           </Button>
         </DialogFooter>

@@ -32,7 +32,7 @@ export async function initiateOrderPayout(order: {
     await PaystackService.initiateTransfer({
       amountKobo: Math.round(order.organizerEarnings * 100),
       recipientCode,
-      reason: `Eventra payout — ${order.eventDoc.title ?? 'event'}`,
+      reason: `TixArena payout — ${order.eventDoc.title ?? 'event'}`,
       reference: `PAYOUT-${order._id}`,
     })
 

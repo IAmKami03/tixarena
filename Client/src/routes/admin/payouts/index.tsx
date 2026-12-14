@@ -13,7 +13,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-NG', { month: 'short', day: 'n
 
 const STATUS_STYLES: Record<string, string> = {
   ready: 'bg-amber-100 text-amber-700',
-  processing: 'bg-brand-mint text-brand-green',
+  processing: 'bg-brand-soft text-brand',
   held: 'bg-muted text-muted-foreground',
 }
 
@@ -36,7 +36,7 @@ export default function AdminPayouts() {
 
   return (
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Platform</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Platform</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Payouts</h1>
       <p className="mt-1 text-sm text-muted-foreground">Money held in escrow and payouts due to organizers, across the whole platform.</p>
 
@@ -54,7 +54,7 @@ export default function AdminPayouts() {
       )}
 
       <Card className="mt-4 flex items-start gap-2.5 p-4 text-sm text-muted-foreground">
-        <Info className="mt-0.5 size-4 shrink-0 text-brand-green" />
+        <Info className="mt-0.5 size-4 shrink-0 text-brand" />
         <p>
           <span className="font-medium text-foreground">How platform escrow works — </span>
           Ticket money is held in escrow from purchase and released to the organizer a few days after each event, minus the 5% commission.
@@ -103,7 +103,7 @@ export default function AdminPayouts() {
                       <Button
                         type="button"
                         size="sm"
-                        className="bg-brand-green text-white hover:bg-brand-green/90"
+                        className="bg-brand text-white hover:bg-brand/90"
                         loading={releasePayout.isPending}
                         onClick={() => handleRelease(row.organizerId, row.eventId, row.organizerName)}
                       >
@@ -146,7 +146,7 @@ export default function AdminPayouts() {
                   <td className="py-2 text-foreground">{payout.organizerName}</td>
                   <td className="py-2 font-space font-medium text-foreground">₦{nairaFormatter.format(payout.amount)}</td>
                   <td className="py-2">
-                    <Badge className="bg-brand-mint text-brand-green">PAID</Badge>
+                    <Badge className="bg-brand-soft text-brand">PAID</Badge>
                   </td>
                 </tr>
               ))}

@@ -7,7 +7,7 @@ const numberFormatter = new Intl.NumberFormat('en-NG')
 // Cycles through these for however many ticket types exist — most events
 // only ever show 2-4 tiers, matching the palette size to the Figma's
 // Regular/VIP/Table example without hardcoding those specific names.
-const SLICE_COLORS = ['var(--brand-green)', '#F59E0B', 'var(--foreground)', '#94A3B8', '#0EA5E9']
+const SLICE_COLORS = ['var(--brand)', '#F59E0B', 'var(--foreground)', '#94A3B8', '#0EA5E9']
 
 export function TicketsByTypeChart({ data, total }: { data: OrganizerOverview['ticketsByType']; total: number }) {
   return (

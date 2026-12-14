@@ -6,7 +6,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-NG', { day: 'numeric', month: 
 
 const STATUS_BADGE_STYLES: Record<PromotionStatus, string> = {
   pending: 'bg-amber-100 text-amber-700',
-  approved: 'bg-brand-mint text-brand-green',
+  approved: 'bg-brand-soft text-brand',
   rejected: 'bg-destructive/10 text-destructive',
   expired: 'bg-muted text-muted-foreground',
 }

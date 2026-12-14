@@ -99,7 +99,7 @@ export function Navbar() {
                   Log in
                 </Link>
                 <Link to="/auth/register">
-                  <ActionBtn text="Get started" classname="bg-brand-green text-white hover:bg-brand-green/90" />
+                  <ActionBtn text="Get started" classname="bg-brand text-white hover:bg-brand/90" />
                 </Link>
               </>
             )}
@@ -202,7 +202,7 @@ export function Navbar() {
                 ) : (
                   <>
                     <SheetClose render={<Link to="/auth/register" className="w-full" />}>
-                      <ActionBtn text="Get started" classname="h-11 w-full bg-brand-green text-white hover:bg-brand-green/90" />
+                      <ActionBtn text="Get started" classname="h-11 w-full bg-brand text-white hover:bg-brand/90" />
                     </SheetClose>
                     <SheetClose render={<Link to="/auth/login" className="w-full" />}>
                       <ActionBtn text="Log in" variant="outline" classname="h-11 w-full" />

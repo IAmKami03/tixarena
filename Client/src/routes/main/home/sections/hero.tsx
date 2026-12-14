@@ -27,7 +27,7 @@ export function Hero({
   }
 
   return (
-    <section className="relative overflow-hidden bg-brand-green-dark text-white">
+    <section className="relative overflow-hidden bg-brand-dark text-white">
       <img
         src="/hero-bg.svg"
         alt=""
@@ -46,7 +46,7 @@ export function Hero({
           <h1 className="mt-3 text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl lg:text-[3.5rem]">
             Find events
             <br />
-            worth <span className="text-amber-400">showing</span>
+            worth <span className="text-pink-400">showing</span>
             <br />
             up for.
           </h1>
@@ -78,7 +78,7 @@ export function Hero({
             </button>
             <button
               type="submit"
-              className="shrink-0 rounded-sm bg-brand-green px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-green/90"
+              className="shrink-0 rounded-sm bg-brand px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-brand/90"
             >
               Search
             </button>

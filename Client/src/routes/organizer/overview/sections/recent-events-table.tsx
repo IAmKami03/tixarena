@@ -9,7 +9,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-NG', { weekday: 'short', day: 
 const numberFormatter = new Intl.NumberFormat('en-NG')
 
 const STATUS_BADGE_STYLES: Record<string, string> = {
-  live: 'bg-brand-mint text-brand-green',
+  live: 'bg-brand-soft text-brand',
   sold_out: 'bg-foreground text-background',
   draft: 'bg-muted text-muted-foreground',
   past: 'bg-muted text-muted-foreground',

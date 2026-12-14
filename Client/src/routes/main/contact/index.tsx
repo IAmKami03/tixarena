@@ -9,7 +9,7 @@ import ActionBtn from '@/components/ui/action-btn'
 import { FacebookIcon, InstagramIcon, LinkedinIcon, XIcon } from '@/components/icons/social-icons'
 
 const OFFICE_ADDRESS = 'No. 1 Ogunlesi Street (Off Awoyokun Street), Onipanu, Lagos, Nigeria'
-const MAP_QUERY = `Eventra HQ, ${OFFICE_ADDRESS}`
+const MAP_QUERY = `TixArena HQ, ${OFFICE_ADDRESS}`
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
 
 const CONTACT_INFO = [
@@ -38,7 +38,7 @@ export default function Contact() {
     <div className="mx-auto max-w-6xl xl:max-w-[1320px] px-5 py-10 sm:px-8">
       <p className="text-xs font-medium tracking-wide text-amber-500 uppercase">— Contact</p>
       <h1 className="mt-2  max-w-md text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-        Let's make <span className="text-brand-green italic">something</span> unforgettable.
+        Let's make <span className="text-brand italic">something</span> unforgettable.
       </h1>
       <p className="mt-3 max-w-md text-muted-foreground">
         Questions, press, partnerships or need a hand with an event? Send us a message and we'll get back within
@@ -51,7 +51,7 @@ export default function Contact() {
           </div>
         {/* Photo / stats card */}
         <div className="relative top-5 overflow-hidden h-140  rounded-4xl">
-          <img src="/cont.png" alt="Crowd at an Eventra event" className=" inset-0 h-full w-full object-cover" />
+          <img src="/cont.png" alt="Crowd at an TixArena event" className=" inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/10" />
 
          <Badge className="absolute top-5 right-5 gap-1 bg-white/95 px-2.5 py-1 text-neutral-900">
@@ -66,7 +66,7 @@ export default function Contact() {
 
         {/* Form card */}
         <Card className="ade gap-5 p-6 lg:relative lg:-top-25">
-          <Badge className="w-fit bg-brand-mint text-brand-green">Send a message</Badge>
+          <Badge className="w-fit bg-brand-soft text-brand">Send a message</Badge>
 
           <div>
             <h2 className="text-xl font-bold text-foreground">How can we help?</h2>
@@ -101,7 +101,7 @@ export default function Contact() {
               <Textarea id="message" placeholder="Let's know what's up..." rows={4} />
             </div>
 
-            <ActionBtn type="submit" text="Send message" classname="w-full bg-brand-green-dark text-white hover:bg-brand-green-dark/90" />
+            <ActionBtn type="submit" text="Send message" classname="w-full bg-brand-dark text-white hover:bg-brand-dark/90" />
           </form>
 
           <div className="flex items-center justify-between border-t border-border pt-4">
@@ -131,7 +131,7 @@ export default function Contact() {
                 rel={item.label === 'Office' ? 'noreferrer' : undefined}
                 className="flex items-center gap-3 rounded-xl border border-border p-3 transition-colors hover:bg-muted"
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-mint text-brand-green">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
                   <item.icon className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -164,7 +164,7 @@ export default function Contact() {
 
        <div className="relative mt-8 overflow-hidden rounded-2xl border border-border md:mt-5">
  <iframe
-  title="Map showing Eventra HQ"
+  title="Map showing TixArena HQ"
   src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=15&output=embed`}
   className="h-[360px] w-full sm:h-[400px] lg:aspect-21/9 lg:h-auto"
   loading="lazy"
@@ -173,8 +173,8 @@ export default function Contact() {
 
   <Card className="absolute bottom-4 left-4 right-4 gap-1 p-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs">
     <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-      <MapPin className="size-4 text-brand-green" />
-      Eventra HQ
+      <MapPin className="size-4 text-brand" />
+      TixArena HQ
     </p>
 
     <p className="text-xs text-muted-foreground">
@@ -189,7 +189,7 @@ export default function Contact() {
       href={MAPS_URL}
       target="_blank"
       rel="noreferrer"
-      className="mt-1 text-xs font-medium text-brand-green hover:underline"
+      className="mt-1 text-xs font-medium text-brand hover:underline"
     >
       Open now
     </a>

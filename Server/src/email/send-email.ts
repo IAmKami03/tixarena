@@ -45,7 +45,7 @@ const sendViaBrevo = async (
     const recipients = (Array.isArray(to) ? to : [to]).map(email => ({ email }))
 
     const payload: Record<string, any> = {
-      sender: { name: 'Eventra', email: env.EMAIL_OWNER || 'onboarding@eventra.com' },
+      sender: { name: 'TixArena', email: env.EMAIL_OWNER || 'onboarding@eventra.com' },
       to: recipients,
       subject,
       htmlContent: html,

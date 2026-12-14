@@ -91,7 +91,7 @@ export default function OnboardingBank() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 2 of 4</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 2 of 4</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Where should we send your money ?</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Add the bank account for your payouts; we verify it with paystack. You need this to publish paid events and
@@ -161,7 +161,7 @@ export default function OnboardingBank() {
           </div>
         </div>
 
-        <div className="flex items-start gap-2 rounded-xl bg-brand-mint p-4 text-sm text-brand-green">
+        <div className="flex items-start gap-2 rounded-xl bg-brand-soft p-4 text-sm text-brand">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" />
           <p>We use Paystack to confirm your account name. Payouts land a few days after each event.</p>
         </div>
@@ -178,7 +178,7 @@ export default function OnboardingBank() {
               text="Continue →"
               type="submit"
               loading={saveProfile.isPending}
-              classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+              classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
             />
           </div>
         </div>

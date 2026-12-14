@@ -142,7 +142,7 @@ export default function ReviewStep() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 6 of 6</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 6 of 6</p>
       <h2 className="mt-1 text-xl font-bold text-foreground">Review & publish</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {draft.type === 'free'
@@ -184,7 +184,7 @@ export default function ReviewStep() {
               onClick={handleSubmit}
               loading={pendingAction === 'submit'}
               disabled={pendingAction === 'draft'}
-              classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+              classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
             />
           )}
         </div>

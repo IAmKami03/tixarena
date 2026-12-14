@@ -24,23 +24,23 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section className="mx-auto max-w-6xl xl:max-w-[1320px] px-5 py-16 sm:px-8">
-      <div className="relative overflow-hidden rounded-3xl bg-[#2A0E14] px-6 py-10 text-white sm:px-10 sm:py-12">
+      <div className="relative overflow-hidden rounded-3xl bg-brand-dark px-6 py-10 text-white sm:px-10 sm:py-12">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,_rgba(236,72,153,0.15),_transparent_50%)]" />
 
         <div className="relative grid gap-8 md:grid-cols-2 md:items-start">
           <div>
-            <p className="text-xs font-medium tracking-wide text-pink-400 uppercase">— How Eventra works</p>
+            <p className="text-xs font-medium tracking-wide text-pink-400 uppercase">— How TixArena works</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
               From &ldquo;where&apos;s it happening?&rdquo; to <span className="text-pink-400">inside the gate.</span>
             </h2>
             <p className="mt-3 max-w-md text-sm text-white/60">
-              Eventra takes you from discovery to entry — fast, secure, and effortless.
+              TixArena takes you from discovery to entry — fast, secure, and effortless.
             </p>
           </div>
 
           <img
             src="/afroq.svg"
-            alt="How Eventra works"
+            alt="How TixArena works"
             className="aspect-video w-full rounded-xl md:max-w-lg md:justify-self-end"
           />
         </div>

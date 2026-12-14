@@ -17,7 +17,7 @@ export default function OnboardingReview() {
 
   const onSubmit = () => {
     if (!agreed) {
-      toast.error("You must agree to Eventra's Organizer Terms and Payout Policy")
+      toast.error("You must agree to TixArena's Organizer Terms and Payout Policy")
       return
     }
 
@@ -37,7 +37,7 @@ export default function OnboardingReview() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 4 of 4</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 4 of 4</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Review & submit</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         We'll review your details and approve your account, usually within a day. You can start building events right
@@ -56,10 +56,10 @@ export default function OnboardingReview() {
         <ReviewRow icon={FileCheck2} label="Documents" value={documentsUploadedCount > 0 ? `${documentsUploadedCount} of 3 uploaded` : 'None uploaded (optional)'} />
       </div>
 
-      <label className="mt-6 flex items-start gap-2 rounded-xl bg-brand-mint p-4 text-sm text-brand-green">
+      <label className="mt-6 flex items-start gap-2 rounded-xl bg-brand-soft p-4 text-sm text-brand">
         <Checkbox checked={agreed} onCheckedChange={checked => setAgreed(checked === true)} className="mt-0.5" />
         <span>
-          I agree to Eventra's{' '}
+          I agree to TixArena's{' '}
           <Link to="/terms" target="_blank" rel="noopener noreferrer" className="font-semibold underline">
             Terms of Service
           </Link>{' '}
@@ -77,7 +77,7 @@ export default function OnboardingReview() {
           onClick={onSubmit}
           loading={submitProfile.isPending}
           disabled={!agreed}
-          classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
         />
       </div>
     </>

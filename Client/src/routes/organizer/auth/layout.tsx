@@ -20,7 +20,7 @@ export default function OrganizerAuthLayout() {
         <div className="m-auto w-full max-w-md py-4">
           <div className="flex items-center gap-2">
             <Logo />
-            <Badge className="bg-brand-mint text-brand-green">ORGANIZER</Badge>
+            <Badge className="bg-brand-soft text-brand">ORGANIZER</Badge>
           </div>
           <Outlet />
         </div>
@@ -33,7 +33,7 @@ export default function OrganizerAuthLayout() {
           className="h-full w-full rounded-2xl object-cover"
         />
         <div className="absolute right-12 bottom-8 left-12 text-white">
-          <p className="text-xs font-semibold tracking-wider text-amber-400 uppercase">№ Org · Sell with Eventra</p>
+          <p className="text-xs font-semibold tracking-wider text-pink-400 uppercase">№ Org · Sell with TixArena</p>
           <h2 className="mt-2 text-2xl font-bold text-balance">
             Your events,
             <br />

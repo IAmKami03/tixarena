@@ -97,7 +97,7 @@ export default function AdminSettings() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Platform</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Platform</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Settings</h1>
       <p className="mt-1 text-sm text-muted-foreground">Commission, platform rules, and admin team.</p>
 
@@ -118,7 +118,7 @@ export default function AdminSettings() {
               onChange={e => setCommissionRateOverride(e.target.value)}
             />
           </div>
-          <Button type="button" className="bg-brand-green text-white hover:bg-brand-green/90" loading={updateSettings.isPending} onClick={handleSaveCommission}>
+          <Button type="button" className="bg-brand text-white hover:bg-brand/90" loading={updateSettings.isPending} onClick={handleSaveCommission}>
             Save
           </Button>
         </div>
@@ -210,7 +210,7 @@ export default function AdminSettings() {
                   <td className="py-2">
                     <div className="flex items-center gap-2">
                       {isOwner ? (
-                        <span className="text-xs font-semibold text-brand-green">● OWNER</span>
+                        <span className="text-xs font-semibold text-brand">● OWNER</span>
                       ) : (
                         <Select value={admin.adminRole} onValueChange={value => handleRoleChange(admin._id, value as 'admin' | 'support')}>
                           <SelectTrigger className="w-28">

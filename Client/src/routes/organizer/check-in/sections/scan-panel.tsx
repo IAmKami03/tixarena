@@ -140,7 +140,7 @@ export function ScanPanel({ eventId }: { eventId: string | undefined }) {
           <Button
             onClick={() => submit(code)}
             disabled={!eventId || !code.trim() || checkIn.isPending}
-            className="bg-brand-green text-white hover:bg-brand-green/90"
+            className="bg-brand text-white hover:bg-brand/90"
           >
             {checkIn.isPending ? 'Checking…' : 'Check in'}
           </Button>
@@ -151,23 +151,23 @@ export function ScanPanel({ eventId }: { eventId: string | undefined }) {
         <div
           className={
             result.result === 'valid'
-              ? 'mt-4 flex items-start gap-2 rounded-lg bg-brand-mint p-3'
+              ? 'mt-4 flex items-start gap-2 rounded-lg bg-brand-soft p-3'
               : 'mt-4 flex items-start gap-2 rounded-lg bg-destructive/10 p-3'
           }
         >
           {result.result === 'valid' ? (
-            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-green" />
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand" />
           ) : (
             <XCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
           )}
           <div className="text-sm">
-            <p className={result.result === 'valid' ? 'font-medium text-brand-green' : 'font-medium text-destructive'}>
+            <p className={result.result === 'valid' ? 'font-medium text-brand' : 'font-medium text-destructive'}>
               {result.result === 'valid' && 'Valid · Admit 1'}
               {result.result === 'already_used' && 'Already checked in'}
               {result.result === 'invalid' && 'Not a valid ticket for this event'}
             </p>
             {result.ticket && (
-              <p className={result.result === 'valid' ? 'text-brand-green/80' : 'text-destructive/80'}>
+              <p className={result.result === 'valid' ? 'text-brand/80' : 'text-destructive/80'}>
                 {result.ticket.attendeeName} · {result.ticket.ticketType?.name ?? 'Free RSVP'}
               </p>
             )}

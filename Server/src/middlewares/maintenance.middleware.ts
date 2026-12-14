@@ -29,6 +29,6 @@ export async function maintenanceGate(req: Request, res: Response, next: NextFun
 
   res.status(503).json({
     success: false,
-    message: "Eventra is down for maintenance right now — we'll be back shortly.",
+    message: "TixArena is down for maintenance right now — we'll be back shortly.",
   })
 }

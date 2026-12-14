@@ -66,7 +66,7 @@ export default function AdminOrganizerReview() {
 
   return (
     <div className="mx-auto max-w-3xl pb-20">
-      <Link to="/admin/approvals" className="flex items-center gap-1 text-xs font-medium text-brand-green">
+      <Link to="/admin/approvals" className="flex items-center gap-1 text-xs font-medium text-brand">
         <ArrowLeft className="size-3.5" />
         Back to Approvals
       </Link>
@@ -141,7 +141,7 @@ export default function AdminOrganizerReview() {
             </Button>
             <Button
               type="button"
-              className="bg-brand-green text-white hover:bg-brand-green/90"
+              className="bg-brand text-white hover:bg-brand/90"
               loading={approveOrganizer.isPending}
               disabled={!hasBankDetails}
               onClick={handleApprove}
@@ -189,7 +189,7 @@ function DocumentRow({ label, url }: { label: string; url?: string }) {
     <div className="flex items-center justify-between">
       <span className="text-muted-foreground">{label}</span>
       {url ? (
-        <a href={url} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-green hover:underline">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">
           View →
         </a>
       ) : (

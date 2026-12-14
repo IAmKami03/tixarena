@@ -14,7 +14,7 @@ export default function Refunds() {
 
   return (
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Needs action</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Needs action</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Refunds & dispute</h1>
       <p className="mt-1 text-sm text-muted-foreground">Resolve refund requests and payment disputes, tied to each event's policy.</p>
 

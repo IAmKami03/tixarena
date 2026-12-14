@@ -193,7 +193,7 @@ export function EditBankAccountDialog({
             </div>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-brand-mint p-4 text-sm text-brand-green">
+          <div className="flex items-start gap-2 rounded-xl bg-brand-soft p-4 text-sm text-brand">
             <ShieldCheck className="mt-0.5 size-4 shrink-0" />
             <p>We use Paystack to confirm your account name. Payouts land a few days after each event.</p>
           </div>
@@ -202,7 +202,7 @@ export function EditBankAccountDialog({
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <ActionBtn text="Save" type="submit" loading={saveProfile.isPending} classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90" />
+            <ActionBtn text="Save" type="submit" loading={saveProfile.isPending} classname="h-10 px-5 bg-brand text-white hover:bg-brand/90" />
           </DialogFooter>
         </form>
       </DialogContent>

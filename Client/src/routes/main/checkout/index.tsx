@@ -36,7 +36,7 @@ export default function Checkout() {
           Pick your tickets from an event page first, then come back here.
         </p>
         <Link to="/explore" className="mt-6 inline-block">
-          <ActionBtn text="Browse events" classname="bg-brand-green text-white hover:bg-brand-green/90" />
+          <ActionBtn text="Browse events" classname="bg-brand text-white hover:bg-brand/90" />
         </Link>
       </div>
     )
@@ -76,7 +76,7 @@ export default function Checkout() {
       </nav>
 
       <div className="mt-4 flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-lg bg-brand-mint text-brand-green">
+        <span className="flex size-10 items-center justify-center rounded-lg bg-brand-soft text-brand">
           <ShoppingBag className="size-5" />
         </span>
         <div>
@@ -89,13 +89,13 @@ export default function Checkout() {
         <div className="flex flex-col gap-8 lg:col-span-2">
           <div>
             <p className="flex items-center gap-2 font-semibold text-foreground">
-              <span className="flex size-5 items-center justify-center rounded-full bg-brand-green text-xs text-white">1</span>
+              <span className="flex size-5 items-center justify-center rounded-full bg-brand text-xs text-white">1</span>
               Your tickets
             </p>
             {isAuthenticated ? (
               <p className="mt-3 text-sm text-muted-foreground">
                 Tickets will be issued to the email on your account. You can view and manage them anytime from{' '}
-                <Link to="/tickets" className="font-medium text-brand-green">
+                <Link to="/tickets" className="font-medium text-brand">
                   My tickets
                 </Link>
                 .
@@ -109,11 +109,11 @@ export default function Checkout() {
 
           <div>
             <p className="flex items-center gap-2 font-semibold text-foreground">
-              <span className="flex size-5 items-center justify-center rounded-full bg-brand-green text-xs text-white">2</span>
+              <span className="flex size-5 items-center justify-center rounded-full bg-brand text-xs text-white">2</span>
               Payment
             </p>
 
-            <div className="mt-4 flex items-center gap-3 rounded-xl border border-brand-green bg-brand-mint/50 p-4">
+            <div className="mt-4 flex items-center gap-3 rounded-xl border border-brand bg-brand-soft/50 p-4">
               <span className="flex h-8 items-center rounded-md bg-background px-2 text-sm font-semibold text-[#0BA4DB]">
                 paystack
               </span>
@@ -123,7 +123,7 @@ export default function Checkout() {
                   Card, bank transfer, USSD, bank &amp; QR — choose how to pay on Paystack's page next.
                 </p>
               </div>
-              <span className="flex size-6 items-center justify-center rounded-full bg-brand-green text-white">✓</span>
+              <span className="flex size-6 items-center justify-center rounded-full bg-brand text-white">✓</span>
             </div>
 
             <p className="mt-4 text-sm text-muted-foreground">Paystack supports</p>
@@ -163,7 +163,7 @@ export default function Checkout() {
               onClick={handlePay}
               loading={mutation.isPending}
               disabled={needsGuestDetails}
-              classname="w-full bg-brand-green text-white hover:bg-brand-green/90 disabled:opacity-50"
+              classname="w-full bg-brand text-white hover:bg-brand/90 disabled:opacity-50"
             />
             <p className="text-center text-xs text-muted-foreground">Secured by Paystack · Money held until the event</p>
           </Card>

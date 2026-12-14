@@ -18,16 +18,16 @@ export default function OrganizerSettings() {
     <div className="mx-auto max-w-3xl">
       {!bannerDismissed && profile && <AccountBanner profile={profile} onDismiss={() => setBannerDismissed(true)} />}
 
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Account</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Account</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Settings</h1>
       <p className="mt-1 text-sm text-muted-foreground">Your organization profile, bank account and verification.</p>
 
       {profile?.approvalStatus === 'pending' && (
-        <div className="mt-6 flex items-start gap-3 rounded-xl bg-brand-mint p-4">
-          <Clock className="mt-0.5 size-4 shrink-0 text-brand-green" />
+        <div className="mt-6 flex items-start gap-3 rounded-xl bg-brand-soft p-4">
+          <Clock className="mt-0.5 size-4 shrink-0 text-brand" />
           <div>
-            <p className="text-sm font-semibold text-brand-green">Under review</p>
-            <p className="text-sm text-brand-green/80">
+            <p className="text-sm font-semibold text-brand">Under review</p>
+            <p className="text-sm text-brand/80">
               We're checking your details, usually within a day. Free events can go live now.
             </p>
           </div>

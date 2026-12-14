@@ -27,7 +27,7 @@ export default function OrganizerPayouts() {
         <SetupPayoutsBanner onDismiss={() => setPayoutBannerDismissed(true)} />
       )}
 
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Money</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Money</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Payouts</h1>
       <p className="mt-1 text-sm text-muted-foreground">Track what you've earned and when it lands in your account.</p>
 

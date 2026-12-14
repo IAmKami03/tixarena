@@ -14,7 +14,7 @@ export function HowPayoutsWork() {
       <div className="grid gap-4 sm:grid-cols-3">
         {STEPS.map(step => (
           <div key={step.title} className="flex items-start gap-3">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-mint text-brand-green">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
               <step.icon className="size-4" />
             </span>
             <div>

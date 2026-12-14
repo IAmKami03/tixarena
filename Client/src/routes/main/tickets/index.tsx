@@ -49,7 +49,7 @@ export default function MyTickets() {
 
   return (
     <div className="mx-auto max-w-6xl py-10 pl-5 pr-5 sm:pl-8 sm:pr-8 xl:max-w-[1320px] xl:pr-[4.96875rem]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— Your account</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">— Your account</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-foreground">My tickets</h1>
 
       <div className="mt-6 flex gap-6 border-b border-border">

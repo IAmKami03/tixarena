@@ -23,7 +23,7 @@ export default function OrganizerOverview() {
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
       {!bannerDismissed && profile && <AccountBanner profile={profile} onDismiss={() => setBannerDismissed(true)} />}
 
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Dashboard</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Dashboard</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Welcome back, {orgName} 👋</h1>
       <p className="mt-1 text-sm text-muted-foreground">Here's how your events are performing.</p>
 
@@ -46,7 +46,7 @@ export default function OrganizerOverview() {
 
           <div className="mt-8 flex items-center justify-between">
             <h2 className="text-base font-semibold text-foreground">Recent events</h2>
-            <Link to="/organizer/events" className="text-sm font-medium text-brand-green">
+            <Link to="/organizer/events" className="text-sm font-medium text-brand">
               View all →
             </Link>
           </div>
@@ -54,7 +54,7 @@ export default function OrganizerOverview() {
           {data.recentEvents.length === 0 ? (
             <p className="mt-4 text-sm text-muted-foreground">
               You don't have any events yet.{' '}
-              <Link to="/organizer/events/create" className="font-medium text-brand-green">
+              <Link to="/organizer/events/create" className="font-medium text-brand">
                 Create your first one
               </Link>
               .

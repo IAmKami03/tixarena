@@ -60,7 +60,7 @@ export default function ForOrganizers() {
       <section className="mx-auto max-w-4xl px-4 pt-16 pb-14 text-center sm:px-6">
         <p className="text-xs font-medium tracking-wide text-amber-500 uppercase">— For organizers</p>
         <h1 className="mt-3 text-4xl leading-[1.1] font-extrabold tracking-tight text-foreground sm:text-5xl">
-          Sell tickets. <span className="text-brand-green">Get paid.</span> No stress.
+          Sell tickets. <span className="text-brand">Get paid.</span> No stress.
         </h1>
         <p className="mx-auto mt-4 w-[516px] max-w-xl text-muted-foreground">
           Publish a polished event in minutes, sell with real payments, check guests in at the gate and get settled
@@ -71,7 +71,7 @@ export default function ForOrganizers() {
           <Link to={isOrganizer ? '/organizer' : '/organizer/auth/register'}>
             <ActionBtn
               text={isOrganizer ? 'Go to dashboard →' : "Start selling — it's free →"}
-              classname="bg-brand-green text-white hover:bg-brand-green/90 w-full h-12 "
+              classname="bg-brand text-white hover:bg-brand/90 w-full h-12 "
             />
           </Link>
           <Link to="/contact">
@@ -98,7 +98,7 @@ export default function ForOrganizers() {
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {DASHBOARD_FEATURES.map(feature => (
             <div key={feature.title} className="rounded-2xl border border-border p-5">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-brand-mint text-brand-green">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
                 <feature.icon className="size-4" />
               </span>
               <p className="mt-3 font-semibold text-foreground">{feature.title}</p>
@@ -120,7 +120,7 @@ export default function ForOrganizers() {
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               {PRICING_BULLETS.map(bullet => (
                 <div key={bullet.title} className="flex items-start gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-mint text-brand-green">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
                     <bullet.icon className="size-4" />
                   </span>
                   <div>
@@ -135,10 +135,10 @@ export default function ForOrganizers() {
           <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-border p-8 text-center">
             <div
               className="flex size-32 shrink-0 items-center justify-center rounded-full"
-              style={{ background: 'conic-gradient(var(--color-brand-green) 0% 100%)' }}
+              style={{ background: 'conic-gradient(var(--color-brand) 0% 100%)' }}
             >
               <div className="flex size-28 flex-col items-center justify-center gap-0.5 rounded-full bg-background">
-                <Tag className="size-4 text-brand-green" />
+                <Tag className="size-4 text-brand" />
                 <span className="text-2xl font-extrabold text-foreground">5%</span>
                 <span className="text-[10px] text-muted-foreground">/ paid ticket</span>
               </div>
@@ -149,7 +149,7 @@ export default function ForOrganizers() {
             <Link to={isOrganizer ? '/organizer' : '/organizer/auth/register'}>
               <ActionBtn
                 text={isOrganizer ? 'Go to dashboard' : 'Create your first event'}
-                classname="bg-brand-green text-white hover:bg-brand-green/90"
+                classname="bg-brand text-white hover:bg-brand/90"
               />
             </Link>
           </div>

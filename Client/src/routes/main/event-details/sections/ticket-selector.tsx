@@ -109,7 +109,7 @@ function FreeEventRsvp({ event }: { event: EventSummary }) {
           </div>
           <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-brand-green transition-all"
+              className="h-full rounded-full bg-brand transition-all"
               style={{ width: `${Math.min((event.reservationsCount / event.capacity!) * 100, 100)}%` }}
             />
           </div>
@@ -146,7 +146,7 @@ function FreeEventRsvp({ event }: { event: EventSummary }) {
 
       <div className="flex items-center justify-between border-t border-border pt-4 text-sm">
         <span className="text-muted-foreground">Price</span>
-        <span className="font-semibold text-brand-green">Free</span>
+        <span className="font-semibold text-brand">Free</span>
       </div>
 
       <p className="text-xs text-muted-foreground">
@@ -161,7 +161,7 @@ function FreeEventRsvp({ event }: { event: EventSummary }) {
         loading={rsvpMutation.isPending}
         disabled={isFull || needsGuestDetails}
         onClick={handleRsvp}
-        classname="w-full bg-brand-green text-white hover:bg-brand-green/90 disabled:opacity-50"
+        classname="w-full bg-brand text-white hover:bg-brand/90 disabled:opacity-50"
       />
 
       <div className="flex flex-col gap-1 text-xs text-muted-foreground">
@@ -279,7 +279,7 @@ export function TicketSelector({ tiers, event }: { tiers: TicketTier[]; event: E
         text="Select tickets"
         disabled={total === 0}
         onClick={handleSelectTickets}
-        classname="w-full bg-brand-green text-white hover:bg-brand-green/90 disabled:opacity-50"
+        classname="w-full bg-brand text-white hover:bg-brand/90 disabled:opacity-50"
       />
 
       <div className="flex flex-col gap-1 text-xs text-muted-foreground">

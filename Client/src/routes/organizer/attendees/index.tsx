@@ -46,7 +46,7 @@ export default function OrganizerAttendees() {
 
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Manage</p>
+          <p className="text-xs font-medium tracking-wide text-brand uppercase">Manage</p>
           <h1 className="mt-1 text-2xl font-bold text-foreground">Attendees</h1>
           <p className="mt-1 text-sm text-muted-foreground">See who's coming to each event and report the guest list.</p>
         </div>

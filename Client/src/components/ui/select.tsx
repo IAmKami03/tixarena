@@ -60,7 +60,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator>
-        <Check className="size-3.5 text-brand-green" />
+        <Check className="size-3.5 text-brand" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )

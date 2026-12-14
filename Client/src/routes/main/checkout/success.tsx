@@ -93,7 +93,7 @@ export default function CheckoutSuccess() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
       <div className="flex flex-col items-center text-center">
-        <div className="flex size-14 items-center justify-center rounded-full bg-brand-green text-white">
+        <div className="flex size-14 items-center justify-center rounded-full bg-brand text-white">
           <Check className="size-7" strokeWidth={3} />
         </div>
         <h1 className="mt-4 text-2xl font-bold text-foreground">You&apos;re in!</h1>
@@ -116,7 +116,7 @@ export default function CheckoutSuccess() {
         {state.isGuest ? (
           <>
             You can find these anytime at{' '}
-            <Link to="/track-tickets" className="font-medium text-brand-green">
+            <Link to="/track-tickets" className="font-medium text-brand">
               Track your tickets
             </Link>
             .

@@ -84,7 +84,7 @@ export default function DetailsStep() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 5 of 6</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 5 of 6</p>
       <h2 className="mt-1 text-xl font-bold text-foreground">Optional Details</h2>
       <p className="mt-1 text-sm text-muted-foreground">Add only what you need. These sections appear on the event page only when filled.</p>
 
@@ -191,7 +191,7 @@ export default function DetailsStep() {
               )}
               <label
                 htmlFor="galleryUpload"
-                className="flex h-16 cursor-pointer items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground hover:border-brand-green/50"
+                className="flex h-16 cursor-pointer items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground hover:border-brand/50"
               >
                 {uploadGalleryPhoto.isPending ? <Loader2 className="size-4 animate-spin" /> : 'Add photos'}
                 <input id="galleryUpload" type="file" accept="image/*" className="hidden" onChange={handleGalleryUpload} />
@@ -236,7 +236,7 @@ export default function DetailsStep() {
             {draft.tags.map(tag => (
               <span
                 key={tag}
-                className="flex items-center gap-1 rounded-full bg-brand-mint px-2.5 py-1 text-xs font-medium text-brand-green"
+                className="flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand"
               >
                 {tag}
                 <button type="button" onClick={() => handleRemoveTag(tag)} aria-label={`Remove ${tag}`}>
@@ -272,7 +272,7 @@ export default function DetailsStep() {
                     name="refundType"
                     checked={draft.refundType === 'no-refunds'}
                     onChange={() => setDraft({ refundType: 'no-refunds' })}
-                    className="accent-brand-green"
+                    className="accent-brand"
                   />
                   No Refunds
                 </label>
@@ -282,7 +282,7 @@ export default function DetailsStep() {
                     name="refundType"
                     checked={draft.refundType === 'refund-until-days-before'}
                     onChange={() => setDraft({ refundType: 'refund-until-days-before' })}
-                    className="accent-brand-green"
+                    className="accent-brand"
                   />
                   Refunds allowed until 3 days before
                 </label>
@@ -296,7 +296,7 @@ export default function DetailsStep() {
         <Button type="button" variant="outline" onClick={() => navigate(wizardStepPath(isNew, eventId, 'tickets'))}>
           ← Back
         </Button>
-        <ActionBtn text="Continue →" onClick={handleContinue} classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90" />
+        <ActionBtn text="Continue →" onClick={handleContinue} classname="h-10 px-5 bg-brand text-white hover:bg-brand/90" />
       </div>
     </>
   )

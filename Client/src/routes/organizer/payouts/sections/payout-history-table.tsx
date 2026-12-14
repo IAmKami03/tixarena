@@ -30,7 +30,7 @@ export function PayoutHistoryTable({ payouts }: { payouts: PayoutHistoryEntry[] 
                 <td className="px-4 py-3 font-space font-medium text-foreground">₦{nairaFormatter.format(payout.amount)}</td>
                 <td className="px-4 py-3 text-muted-foreground">{payout.bankLabel ?? '—'}</td>
                 <td className="px-4 py-3">
-                  <Badge className="bg-brand-mint text-brand-green">Paid</Badge>
+                  <Badge className="bg-brand-soft text-brand">Paid</Badge>
                 </td>
               </tr>
             ))

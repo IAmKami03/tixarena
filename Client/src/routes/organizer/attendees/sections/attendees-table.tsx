@@ -31,7 +31,7 @@ const STATUS_LABEL: Record<AttendeeTicketStatus, string> = {
 
 const STATUS_BADGE_STYLES: Record<AttendeeTicketStatus, string> = {
   valid: 'bg-muted text-muted-foreground',
-  checked_in: 'bg-brand-mint text-brand-green',
+  checked_in: 'bg-brand-soft text-brand',
   cancelled: 'bg-destructive/10 text-destructive',
   refunded: 'bg-destructive/10 text-destructive',
 }

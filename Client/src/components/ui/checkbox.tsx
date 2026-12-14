@@ -8,7 +8,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
       data-slot="checkbox"
       className={cn(
         'flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-border bg-background transition-colors',
-        'data-[checked]:border-brand-green data-[checked]:bg-brand-green',
+        'data-[checked]:border-brand data-[checked]:bg-brand',
         className
       )}
       {...props}

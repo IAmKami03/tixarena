@@ -33,7 +33,7 @@ export function RevenueChart({
           <div className="mt-2 flex items-center gap-2">
             <p className="font-space text-2xl font-bold text-foreground">₦{nairaCompact.format(revenue)}</p>
             {changePct !== null && (
-              <span className={cn('text-xs font-medium', changePct >= 0 ? 'text-brand-green' : 'text-destructive')}>
+              <span className={cn('text-xs font-medium', changePct >= 0 ? 'text-brand' : 'text-destructive')}>
                 {changePct >= 0 ? '+' : ''}
                 {changePct}% vs last month
               </span>
@@ -64,8 +64,8 @@ export function RevenueChart({
           <AreaChart data={data} margin={{ top: 8, right: 0, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--brand-green)" stopOpacity={0.28} />
-                <stop offset="100%" stopColor="var(--brand-green)" stopOpacity={0} />
+                <stop offset="0%" stopColor="var(--brand)" stopOpacity={0.28} />
+                <stop offset="100%" stopColor="var(--brand)" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="4 4" />
@@ -84,7 +84,7 @@ export function RevenueChart({
               width={48}
             />
             <Tooltip
-              cursor={{ stroke: 'var(--brand-green)', strokeWidth: 1, strokeDasharray: '4 4' }}
+              cursor={{ stroke: 'var(--brand)', strokeWidth: 1, strokeDasharray: '4 4' }}
               formatter={(value: number) => [`₦${value.toLocaleString('en-NG')}`, 'Revenue']}
               contentStyle={{
                 fontSize: 12,
@@ -98,11 +98,11 @@ export function RevenueChart({
             <Area
               type="natural"
               dataKey="amount"
-              stroke="var(--brand-green)"
+              stroke="var(--brand)"
               strokeWidth={2.5}
               fill="url(#revenueFill)"
               dot={false}
-              activeDot={{ r: 5, strokeWidth: 2, stroke: 'var(--background)', fill: 'var(--brand-green)' }}
+              activeDot={{ r: 5, strokeWidth: 2, stroke: 'var(--background)', fill: 'var(--brand)' }}
             />
           </AreaChart>
         </ResponsiveContainer>

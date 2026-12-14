@@ -13,7 +13,7 @@ export function BankAccountCard({ profile }: { profile: OrganizerProfile | undef
     <Card className="mt-6 gap-4 p-5">
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-foreground">Bank account & payouts</p>
-        <Badge className={hasBank ? 'bg-brand-mint text-brand-green' : 'bg-muted text-muted-foreground'}>
+        <Badge className={hasBank ? 'bg-brand-soft text-brand' : 'bg-muted text-muted-foreground'}>
           {hasBank ? 'Added' : 'Not added'}
         </Badge>
       </div>
@@ -35,7 +35,7 @@ export function BankAccountCard({ profile }: { profile: OrganizerProfile | undef
         <button
           type="button"
           onClick={() => setDialogOpen(true)}
-          className="flex h-9 shrink-0 items-center rounded-lg bg-brand-green px-3.5 text-sm font-medium text-white hover:bg-brand-green/90"
+          className="flex h-9 shrink-0 items-center rounded-lg bg-brand px-3.5 text-sm font-medium text-white hover:bg-brand/90"
         >
           {hasBank ? 'Update bank account' : 'Add bank account'}
         </button>

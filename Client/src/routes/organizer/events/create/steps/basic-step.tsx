@@ -41,7 +41,7 @@ export default function BasicStep() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 2 of 6</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 2 of 6</p>
       <h2 className="mt-1 text-xl font-bold text-foreground">Basics</h2>
       <p className="mt-1 text-sm text-muted-foreground">Give your events name and essentials</p>
 
@@ -134,7 +134,7 @@ export default function BasicStep() {
           <Label className="text-xs tracking-wide text-muted-foreground uppercase">Cover image</Label>
           <label
             htmlFor="coverImage"
-            className="mt-1.5 flex h-28 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border text-sm text-muted-foreground hover:border-brand-green/50"
+            className="mt-1.5 flex h-28 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border text-sm text-muted-foreground hover:border-brand/50"
           >
             {uploadCover.isPending ? (
               <Loader2 className="size-5 animate-spin" />
@@ -158,7 +158,7 @@ export default function BasicStep() {
             text="Continue →"
             onClick={handleContinue}
             disabled={!isValid}
-            classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+            classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
           />
         </div>
       </div>

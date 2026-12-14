@@ -13,7 +13,7 @@ export default function Approvals() {
 
   return (
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Needs action</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Needs action</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Approvals</h1>
       <p className="mt-1 text-sm text-muted-foreground">Review what's waiting to go live. Approve to publish or reject with a reason.</p>
 

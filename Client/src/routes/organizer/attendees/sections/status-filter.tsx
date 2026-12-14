@@ -17,7 +17,7 @@ export function StatusFilter({ value, onChange }: { value: AttendeeStatusFilter;
           onClick={() => onChange(option.value)}
           className={cn(
             'h-8 rounded-lg px-3 text-sm font-medium transition-colors',
-            value === option.value ? 'bg-brand-green text-white' : 'border border-border text-foreground hover:bg-muted'
+            value === option.value ? 'bg-brand text-white' : 'border border-border text-foreground hover:bg-muted'
           )}
         >
           {option.label}

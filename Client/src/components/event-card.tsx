@@ -91,7 +91,7 @@ export function EventCard({
               )}
             </div>
             <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-5">
-              <span className="text-xs font-medium tracking-wide text-brand-green uppercase">
+              <span className="text-xs font-medium tracking-wide text-brand uppercase">
                 {event.category}
               </span>
               <p className="truncate text-xl font-bold text-foreground">{event.title}</p>
@@ -100,7 +100,7 @@ export function EventCard({
               </p>
               <div className="mt-3 flex items-center justify-between gap-2">
                 <p className="truncate font-space text-lg font-semibold text-foreground">{event.price}</p>
-                <span className="shrink-0 rounded-md bg-brand-green px-4 py-2 text-sm font-medium text-white">
+                <span className="shrink-0 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white">
                   Get tickets
                 </span>
               </div>
@@ -158,7 +158,7 @@ export function EventCard({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1.5 p-4">
-            <span className="text-xs font-medium tracking-wide text-brand-green uppercase">
+            <span className="text-xs font-medium tracking-wide text-brand uppercase">
               {event.category}
             </span>
             <p className="truncate text-base font-semibold text-foreground">{event.title}</p>
@@ -175,13 +175,13 @@ export function EventCard({
               </div>
 
               {variant === 'featured' ? (
-                <span className="shrink-0 rounded-md bg-brand-green px-4 py-2 text-sm font-medium text-white">
+                <span className="shrink-0 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white">
                   Get tickets
                 </span>
               ) : (
                 <span
                   aria-hidden="true"
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors group-hover:border-brand-green group-hover:text-brand-green"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors group-hover:border-brand group-hover:text-brand"
                 >
                   <ArrowUpRight className="size-4" />
                 </span>

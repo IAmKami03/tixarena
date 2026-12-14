@@ -58,7 +58,7 @@ export function ManualLookup({ eventId }: { eventId: string | undefined }) {
             </div>
 
             {ticket.status === 'checked_in' ? (
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-mint text-brand-green">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
                 <CheckCircle2 className="size-4" />
               </span>
             ) : (

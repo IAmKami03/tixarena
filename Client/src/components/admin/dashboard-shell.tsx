@@ -21,6 +21,7 @@ import type { SanitizedUser } from '@/features/auth/api'
 import { useAdminOverview } from '@/features/admin-overview/use-admin-overview'
 import { useAdminPermissions } from '@/features/admin-settings/use-admin-permissions'
 import { cn } from '@/lib/utils'
+import { Wordmark } from '@/components/logo'
 
 interface NavItem {
   label: string
@@ -60,7 +61,7 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith('/admin/payouts')) return 'Payouts'
   if (pathname.startsWith('/admin/reports')) return 'Reports'
   if (pathname.startsWith('/admin/settings')) return 'Settings'
-  return 'Eventra Admin'
+  return 'TixArena Admin'
 }
 
 function initials(name: string) {
@@ -144,8 +145,7 @@ export function AdminDashboardShell({ user, children }: { user: SanitizedUser; c
     <div className="flex h-screen overflow-hidden bg-background">
       <aside className="hidden w-64 shrink-0 flex-col overflow-y-auto border-r border-white/10 bg-[#0B0D10] text-white md:flex">
         <div className="flex items-center gap-2 px-5 py-5">
-          <img src="/logo.svg" alt="" aria-hidden="true" className="h-7 w-7" />
-          <span className="text-xl font-bold tracking-tight">Eventra</span>
+          <Wordmark className="text-xl" />
           <Badge className="bg-amber-500/15 text-amber-400">ADMIN</Badge>
         </div>
 
@@ -169,8 +169,7 @@ export function AdminDashboardShell({ user, children }: { user: SanitizedUser; c
             <SheetContent side="left" className="flex w-full flex-col gap-0 border-none bg-[#0B0D10] p-0 text-white sm:max-w-xs">
               <SheetHeader className="flex-row items-center gap-2 space-y-0 p-5">
                 <SheetTitle className="flex items-center gap-2 text-white">
-                  <img src="/logo.svg" alt="" aria-hidden="true" className="h-7 w-7" />
-                  <span className="text-xl font-bold tracking-tight">Eventra</span>
+                  <Wordmark className="text-xl" />
                 </SheetTitle>
                 <Badge className="bg-amber-500/15 text-amber-400">ADMIN</Badge>
               </SheetHeader>
@@ -190,9 +189,9 @@ export function AdminDashboardShell({ user, children }: { user: SanitizedUser; c
           <h1 className="hidden text-xl font-bold text-foreground md:block">{pageTitle}</h1>
           <div className="flex items-center gap-3">
             <NotificationBell />
-            <Avatar className="size-9 bg-brand-mint">
+            <Avatar className="size-9 bg-brand-soft">
               <AvatarImage src={user.avatarUrl} alt={user.fullname} />
-              <AvatarFallback className="bg-brand-mint text-sm font-semibold text-brand-green">
+              <AvatarFallback className="bg-brand-soft text-sm font-semibold text-brand">
                 {initials(user.fullname)}
               </AvatarFallback>
             </Avatar>
@@ -220,7 +219,7 @@ export function AdminDashboardShell({ user, children }: { user: SanitizedUser; c
 function AdminIdentityBlock({ user }: { user: SanitizedUser }) {
   return (
     <div className="mx-3 flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2">
-      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-semibold text-white">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">
         {initials(user.fullname)}
       </span>
       <div className="min-w-0 flex-1">
@@ -257,7 +256,7 @@ function SidebarItem({ item, inSheet }: { item: NavItem; inSheet?: boolean }) {
       {isActive && (
         <motion.span
           layoutId={pillLayoutId}
-          className="absolute inset-0 rounded-lg bg-brand-green"
+          className="absolute inset-0 rounded-lg bg-brand"
           transition={{ type: 'spring', stiffness: 500, damping: 35 }}
         />
       )}

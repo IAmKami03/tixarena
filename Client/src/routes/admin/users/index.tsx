@@ -23,7 +23,7 @@ export default function AdminUsers() {
 
   return (
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Manage</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Manage</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Users</h1>
       <p className="mt-1 text-sm text-muted-foreground">Attendee accounts across the platform.</p>
 
@@ -74,7 +74,7 @@ export default function AdminUsers() {
                   <tr key={user._id} className="border-b border-border last:border-0">
                     <td className="px-4 py-3">
                       <Link to={`/admin/users/${user._id}`} className="flex items-center gap-2.5 font-medium text-foreground hover:underline">
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-mint text-[10px] font-semibold text-brand-green">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-[10px] font-semibold text-brand">
                           {user.fullname.slice(0, 2).toUpperCase()}
                         </span>
                         {user.fullname}
@@ -85,7 +85,7 @@ export default function AdminUsers() {
                     <td className="px-4 py-3 font-space text-foreground">₦{nairaFormatter.format(user.totalSpent)}</td>
                     <td className="px-4 py-3 text-muted-foreground">{dateFormatter.format(new Date(user.createdAt))}</td>
                     <td className="px-4 py-3">
-                      <Badge className={user.isSuspended ? 'bg-destructive/10 text-destructive' : 'bg-brand-mint text-brand-green'}>
+                      <Badge className={user.isSuspended ? 'bg-destructive/10 text-destructive' : 'bg-brand-soft text-brand'}>
                         {user.isSuspended ? 'SUSPENDED' : 'Active'}
                       </Badge>
                     </td>

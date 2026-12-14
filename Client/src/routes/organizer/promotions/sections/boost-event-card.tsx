@@ -78,7 +78,7 @@ export function BoostEventCard({
               onClick={() => setPackageId(pkg.id)}
               className={cn(
                 'flex items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition-colors',
-                packageId === pkg.id ? 'border-brand-green ring-1 ring-brand-green' : 'border-border hover:bg-muted/50'
+                packageId === pkg.id ? 'border-brand ring-1 ring-brand' : 'border-border hover:bg-muted/50'
               )}
             >
               <div>
@@ -93,7 +93,7 @@ export function BoostEventCard({
               <div className="flex shrink-0 items-center gap-2">
                 <p className="font-space text-sm font-semibold text-foreground">₦{nairaFormatter.format(pkg.priceNaira)}</p>
                 {packageId === pkg.id && (
-                  <span className="flex size-4 items-center justify-center rounded-full bg-brand-green text-white">
+                  <span className="flex size-4 items-center justify-center rounded-full bg-brand text-white">
                     <Check className="size-3" />
                   </span>
                 )}
@@ -106,7 +106,7 @@ export function BoostEventCard({
       <Button
         disabled={!eventId || !packageId || requestPromotion.isPending}
         onClick={handlePromote}
-        className="w-full bg-brand-green text-white hover:bg-brand-green/90"
+        className="w-full bg-brand text-white hover:bg-brand/90"
       >
         {requestPromotion.isPending
           ? 'Starting checkout…'

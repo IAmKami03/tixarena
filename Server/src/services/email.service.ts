@@ -33,7 +33,7 @@ export class EmailService {
     const htmlBody = verifyAccountTemplate(user.fullname, otp, link)
     const result = await sendEmail({
       email: user.email,
-      subject: 'Verify your account - Eventra',
+      subject: 'Verify your account - TixArena',
       message: htmlBody,
     })
     if (result.success) {
@@ -43,7 +43,7 @@ export class EmailService {
     // Queue for retry via cron job
     await EmailQueue.create({
       to: user.email,
-      subject: 'Verify your account - Eventra',
+      subject: 'Verify your account - TixArena',
       html: htmlBody,
       priority: 'high',
       status: 'queued',
@@ -63,7 +63,7 @@ export class EmailService {
     const htmlBody = resetPasswordTemplate(user.fullname, otp)
     const result = await sendEmail({
       email: user.email,
-      subject: 'Reset your password - Eventra',
+      subject: 'Reset your password - TixArena',
       message: htmlBody,
     })
     if (result.success) {
@@ -72,7 +72,7 @@ export class EmailService {
 
     await EmailQueue.create({
       to: user.email,
-      subject: 'Reset your password - Eventra',
+      subject: 'Reset your password - TixArena',
       html: htmlBody,
       priority: 'high',
       status: 'queued',
@@ -100,7 +100,7 @@ export class EmailService {
     roleLabel: string
   }): Promise<{ success: boolean; queued: boolean }> {
     const htmlBody = adminInviteTemplate(user.fullname, otp, inviterName, roleLabel)
-    const subject = "You're invited to Eventra's admin team"
+    const subject = "You're invited to TixArena's admin team"
     const result = await sendEmail({
       email: user.email,
       subject,
@@ -129,7 +129,7 @@ export class EmailService {
    */
   static async sendGuestTicketAccessEmail({ email, otp }: { email: string; otp: string }): Promise<{ success: boolean; queued: boolean }> {
     const htmlBody = guestTicketAccessTemplate(otp)
-    const subject = 'Access your Eventra tickets'
+    const subject = 'Access your TixArena tickets'
     const result = await sendEmail({
       email,
       subject,
@@ -196,7 +196,7 @@ export class EmailService {
   static async sendOrganizerApprovedEmail(user: any): Promise<{ success: boolean }> {
     const result = await sendEmail({
       email: user.email,
-      subject: "You're approved to organize on Eventra",
+      subject: "You're approved to organize on TixArena",
       message: organizerApprovedTemplate(user.fullname),
     })
     return { success: result.success }

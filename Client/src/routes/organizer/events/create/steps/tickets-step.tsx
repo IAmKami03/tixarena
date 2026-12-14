@@ -37,7 +37,7 @@ function FreeRsvpCapacity() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 4 of 6</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 4 of 6</p>
       <h2 className="mt-1 text-xl font-bold text-foreground">RSVP & Capacity</h2>
       <p className="mt-1 text-sm text-muted-foreground">Free events collect RSVPs. Set a capacity if the venue is limited.</p>
 
@@ -64,7 +64,7 @@ function FreeRsvpCapacity() {
           </div>
         )}
 
-        <p className="rounded-lg bg-brand-mint p-3 text-xs text-brand-green">
+        <p className="rounded-lg bg-brand-soft p-3 text-xs text-brand">
           Attendees reserve a free spot and get a QR ticket. Leave capacity off for unlimited.
         </p>
       </div>
@@ -77,7 +77,7 @@ function FreeRsvpCapacity() {
           text="Continue →"
           onClick={handleContinue}
           disabled={!isValid}
-          classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
         />
       </div>
     </>
@@ -110,7 +110,7 @@ function PaidTicketTypes() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 4 of 6</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 4 of 6</p>
       <h2 className="mt-1 text-xl font-bold text-foreground">Tickets types</h2>
       <p className="mt-1 text-sm text-muted-foreground">Add one or more ticket types. Each can have its own price and quantity.</p>
 
@@ -188,7 +188,7 @@ function PaidTicketTypes() {
           text="Continue →"
           onClick={handleContinue}
           disabled={!allValid}
-          classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+          classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
         />
       </div>
     </>

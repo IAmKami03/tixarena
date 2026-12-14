@@ -73,14 +73,14 @@ export default function AdminEventDetail() {
 
   return (
     <div className="mx-auto max-w-4xl pb-20">
-      <Link to="/admin/events" className="flex items-center gap-1 text-xs font-medium text-brand-green">
+      <Link to="/admin/events" className="flex items-center gap-1 text-xs font-medium text-brand">
         <ArrowLeft className="size-3.5" />
         Back to events
       </Link>
 
       <div className="mt-2 flex items-center gap-3">
         <h1 className="text-2xl font-bold text-foreground">{event.title || 'Untitled event'}</h1>
-        <Badge className={event.flagged ? 'bg-destructive/10 text-destructive' : 'bg-brand-mint text-brand-green'}>
+        <Badge className={event.flagged ? 'bg-destructive/10 text-destructive' : 'bg-brand-soft text-brand'}>
           {event.flagged ? 'FLAGGED' : statusLabel(event.status)}
         </Badge>
       </div>
@@ -135,7 +135,7 @@ export default function AdminEventDetail() {
           <div className="rounded-xl border border-border bg-card p-5">
             <p className="text-sm font-semibold text-foreground">Organizer</p>
             <div className="mt-3 flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-brand-mint text-xs font-semibold text-brand-green">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-brand-soft text-xs font-semibold text-brand">
                 {organizerName.slice(0, 2).toUpperCase()}
               </span>
               <div>

@@ -76,7 +76,7 @@ export function EventsTab() {
             <tr key={event._id} className="border-b border-border last:border-0">
               <td className="px-4 py-3">
                 <Link to={`/admin/approvals/events/${event._id}`} className="flex items-center gap-2.5 font-medium text-foreground hover:underline">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-mint text-[10px] font-semibold text-brand-green">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-[10px] font-semibold text-brand">
                     {(event.title || '??').slice(0, 2).toUpperCase()}
                   </span>
                   {event.title || 'Untitled event'}
@@ -84,7 +84,7 @@ export function EventsTab() {
               </td>
               <td className="px-4 py-3 text-muted-foreground">{event.organizer.organizerProfile?.businessName || event.organizer.fullname}</td>
               <td className="px-4 py-3">
-                <Badge variant="secondary" className={cn(event.type === 'paid' ? 'bg-brand-mint text-brand-green' : 'bg-muted text-foreground')}>
+                <Badge variant="secondary" className={cn(event.type === 'paid' ? 'bg-brand-soft text-brand' : 'bg-muted text-foreground')}>
                   {event.type.toUpperCase()}
                 </Badge>
               </td>
@@ -94,7 +94,7 @@ export function EventsTab() {
                   <Button
                     type="button"
                     size="sm"
-                    className="bg-brand-green text-white hover:bg-brand-green/90"
+                    className="bg-brand text-white hover:bg-brand/90"
                     disabled={approveEvent.isPending}
                     onClick={() => handleApprove(event)}
                   >

@@ -108,7 +108,7 @@ export default function ManageLineup() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— {data.event.title}</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">— {data.event.title}</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground">Manage lineup</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Artists, speakers, or influencers billed for this event. Shown in this order on the public event page.
@@ -157,7 +157,7 @@ export default function ManageLineup() {
           <ActionBtn
             type="submit"
             text={<><Plus className="size-4" /> Add to lineup</>}
-            classname="sm:col-start-2 sm:col-span-2 w-fit bg-brand-green text-white hover:bg-brand-green/90"
+            classname="sm:col-start-2 sm:col-span-2 w-fit bg-brand text-white hover:bg-brand/90"
           />
         </form>
       </Card>
@@ -220,7 +220,7 @@ export default function ManageLineup() {
         text="Save lineup"
         loading={updateLineup.isPending}
         onClick={handleSave}
-        classname="mt-6 w-full bg-brand-green text-white hover:bg-brand-green/90"
+        classname="mt-6 w-full bg-brand text-white hover:bg-brand/90"
       />
     </div>
   )

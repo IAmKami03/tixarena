@@ -13,7 +13,7 @@ const STATUS_LABEL: Record<EarningStatus, string> = {
 const STATUS_BADGE_STYLES: Record<EarningStatus, string> = {
   held: 'bg-muted text-muted-foreground',
   ready: 'bg-amber-100 text-amber-700',
-  paid: 'bg-brand-mint text-brand-green',
+  paid: 'bg-brand-soft text-brand',
   free_no_payout: 'bg-muted text-muted-foreground/70',
 }
 

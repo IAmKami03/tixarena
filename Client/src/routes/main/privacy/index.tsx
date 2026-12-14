@@ -2,18 +2,18 @@ import { Link } from 'react-router'
 
 const EFFECTIVE_DATE = 'August 15, 2026'
 
-const SECTION_CLASS = 'mt-8 text-sm leading-relaxed text-muted-foreground [&_strong]:text-foreground [&_a]:text-brand-green [&_a]:font-medium'
+const SECTION_CLASS = 'mt-8 text-sm leading-relaxed text-muted-foreground [&_strong]:text-foreground [&_a]:text-brand [&_a]:font-medium'
 
 export default function Privacy() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— Legal</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">— Legal</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Privacy Policy</h1>
       <p className="mt-2 text-sm text-muted-foreground">Effective {EFFECTIVE_DATE}</p>
 
       <div className={SECTION_CLASS}>
         <p>
-          This Privacy Policy explains what information Eventra collects, why, and how we handle it — whether you're browsing
+          This Privacy Policy explains what information TixArena collects, why, and how we handle it — whether you're browsing
           events, buying a ticket as a guest, or running your own events as an Organizer.
         </p>
       </div>
@@ -40,7 +40,7 @@ export default function Privacy() {
         </p>
         <p className="mt-3">
           <strong>Payment information:</strong> when you pay for a ticket or a promotion, your card/bank details are entered
-          directly into Paystack's own secure checkout — Eventra never sees or stores your full card number. We keep a record
+          directly into Paystack's own secure checkout — TixArena never sees or stores your full card number. We keep a record
           of the transaction (amount, status, reference) for receipts, refunds, and support.
         </p>
         <p className="mt-3">
@@ -78,7 +78,7 @@ export default function Privacy() {
           </li>
           <li>Law enforcement or regulators, if we're legally required to</li>
         </ul>
-        <p className="mt-3">We don't share your data with advertisers, and we don't run ads on Eventra.</p>
+        <p className="mt-3">We don't share your data with advertisers, and we don't run ads on TixArena.</p>
       </div>
 
       <h2 className="mt-8 text-lg font-bold text-foreground">4. Cookies &amp; sessions</h2>
@@ -121,13 +121,13 @@ export default function Privacy() {
 
       <h2 className="mt-8 text-lg font-bold text-foreground">8. Children's privacy</h2>
       <div className={SECTION_CLASS}>
-        <p>Eventra isn't intended for anyone under 18. We don't knowingly collect information from children.</p>
+        <p>TixArena isn't intended for anyone under 18. We don't knowingly collect information from children.</p>
       </div>
 
       <h2 className="mt-8 text-lg font-bold text-foreground">9. Changes to this policy</h2>
       <div className={SECTION_CLASS}>
         <p>
-          We may update this policy as Eventra grows — we'll update the effective date above when we do, and for material
+          We may update this policy as TixArena grows — we'll update the effective date above when we do, and for material
           changes we'll make a reasonable effort to let you know.
         </p>
       </div>

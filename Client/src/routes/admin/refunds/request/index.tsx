@@ -74,7 +74,7 @@ export default function AdminRefundRequestDetail() {
 
   return (
     <div className="mx-auto max-w-3xl pb-20">
-      <Link to="/admin/refunds" className="flex items-center gap-1 text-xs font-medium text-brand-green">
+      <Link to="/admin/refunds" className="flex items-center gap-1 text-xs font-medium text-brand">
         <ArrowLeft className="size-3.5" />
         Back to Refunds
       </Link>
@@ -125,7 +125,7 @@ export default function AdminRefundRequestDetail() {
               <Button type="button" variant="outline" onClick={() => setIsRejecting(true)}>
                 Decline
               </Button>
-              <Button type="button" className="bg-brand-green text-white hover:bg-brand-green/90" loading={approveRefund.isPending} onClick={handleApprove}>
+              <Button type="button" className="bg-brand text-white hover:bg-brand/90" loading={approveRefund.isPending} onClick={handleApprove}>
                 ✓ Approve refund
               </Button>
             </div>

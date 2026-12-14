@@ -261,7 +261,7 @@ export class PaystackService {
     try {
       const { data } = await this.getClient().put(`/dispute/${disputeId}/resolve`, {
         resolution: 'merchant-accepted',
-        message: 'Accepted by Eventra admin',
+        message: 'Accepted by TixArena admin',
         uploaded_filename: '',
       })
 

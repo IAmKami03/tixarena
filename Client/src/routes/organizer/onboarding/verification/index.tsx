@@ -49,7 +49,7 @@ export default function OnboardingVerification() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 3 of 4</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 3 of 4</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Verify your organization</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         These speed up admin review, especially for paid events. You can skip this and add them later from Settings.
@@ -66,9 +66,9 @@ export default function OnboardingVerification() {
         ))}
       </div>
 
-      <div className="mt-4 flex items-start gap-2 rounded-xl bg-brand-mint p-4 text-sm text-brand-green">
+      <div className="mt-4 flex items-start gap-2 rounded-xl bg-brand-soft p-4 text-sm text-brand">
         <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-        <p>Documents are only visible to Eventra's admin team during review.</p>
+        <p>Documents are only visible to TixArena's admin team during review.</p>
       </div>
 
       <div className="mt-6 flex items-center justify-between">
@@ -83,7 +83,7 @@ export default function OnboardingVerification() {
             text="Continue →"
             onClick={handleContinue}
             loading={saveProfile.isPending}
-            classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+            classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
           />
         </div>
       </div>
@@ -108,13 +108,13 @@ function DocumentUploadRow({ field, url, onUploaded }: { field: DocumentField; u
   return (
     <label
       htmlFor={inputId}
-      className="flex cursor-pointer items-center gap-3 rounded-xl border border-border p-4 hover:border-brand-green/50"
+      className="flex cursor-pointer items-center gap-3 rounded-xl border border-border p-4 hover:border-brand/50"
     >
       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
         {uploadDocument.isPending ? (
           <Loader2 className="size-4 animate-spin" />
         ) : url ? (
-          <FileCheck2 className="size-4 text-brand-green" />
+          <FileCheck2 className="size-4 text-brand" />
         ) : (
           <FileUp className="size-4" />
         )}

@@ -23,7 +23,7 @@ export default function AdminOverview() {
 
   return (
     <div className="mx-auto max-w-6xl xl:max-w-[1320px]">
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">Control Room</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">Control Room</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Overview</h1>
 
       {isError && <p className="mt-8 text-sm text-destructive">Couldn't load the platform overview. Try refreshing.</p>}

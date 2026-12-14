@@ -36,20 +36,20 @@ export default function About() {
       {/* Intro */}
       <div className="grid items-center gap-10 md:grid-cols-2">
         <div>
-          <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— About Eventra</p>
+          <p className="text-xs font-medium tracking-wide text-brand uppercase">— About TixArena</p>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-foreground">
             We're fixing how Nigeria buys tickets.
           </h1>
           <p className="mt-4 text-muted-foreground">
             For too long, buying a ticket meant sending a transfer to a stranger and hoping the screenshot
-            works at the gate. Eventra replaces that with real payments and a ticket that can't be faked —
+            works at the gate. TixArena replaces that with real payments and a ticket that can't be faked —
             so fans show up with confidence and organizers get paid without stress.
           </p>
           <Link to="/explore" className="mt-5 inline-block">
-            <ActionBtn text="Explore events" classname="bg-brand-green text-white hover:bg-brand-green/90" />
+            <ActionBtn text="Explore events" classname="bg-brand text-white hover:bg-brand/90" />
           </Link>
         </div>
-        <img className="aspect-4/3 hidden md:block w-full rounded-2xl" src="/abo.png" alt="About Eventra" />
+        <img className="aspect-4/3 hidden md:block w-full rounded-2xl" src="/abo.png" alt="About TixArena" />
       </div>
 
       {/* Origin story + ticket preview */}
@@ -66,7 +66,7 @@ export default function About() {
           </h2>
           <div className="mt-4 flex flex-col gap-4 text-muted-foreground">
             <p>
-              Eventra started with a simple frustration: the best events in the city were the hardest to buy
+              TixArena started with a simple frustration: the best events in the city were the hardest to buy
               into. Tickets lived in DMs, payments were manual, and fakes were everywhere.
             </p>
             <p>
@@ -81,13 +81,13 @@ export default function About() {
 
       {/* Principles */}
       <div className="mt-20">
-        <p className="text-xs font-medium tracking-wide text-brand-green uppercase">— What we believe</p>
+        <p className="text-xs font-medium tracking-wide text-brand uppercase">— What we believe</p>
         <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Our principles</h2>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {PRINCIPLES.map(principle => (
             <Card key={principle.heading} className="gap-3 p-5">
-              <span className="flex size-9 items-center justify-center rounded-full bg-brand-mint text-brand-green">
+              <span className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-brand">
                 <principle.icon className="size-4" />
               </span>
               <p className="font-semibold text-foreground">{principle.heading}</p>
@@ -101,7 +101,7 @@ export default function About() {
       <div className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
         {STATS.map(stat => (
           <div key={stat.label} className="flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-full bg-brand-mint text-brand-green">
+            <span className="flex size-11 items-center justify-center rounded-full bg-brand-soft text-brand">
               <stat.icon className="size-5" />
             </span>
             <div>

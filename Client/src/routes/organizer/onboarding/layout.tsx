@@ -77,15 +77,15 @@ export default function OrganizerOnboardingLayout() {
                   <div
                     className={cn(
                       'flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold',
-                      isActive ? 'bg-brand-green text-white' : 'bg-muted text-muted-foreground'
+                      isActive ? 'bg-brand text-white' : 'bg-muted text-muted-foreground'
                     )}
                   >
                     {step.number}
                   </div>
                   {isConnectorVisible && <div className="my-1 h-full w-px flex-1 bg-border" />}
                 </div>
-                <div className={cn('mb-6 flex-1 rounded-lg px-3 py-2', isActive && 'bg-brand-mint')}>
-                  <p className={cn('text-sm font-semibold', isActive ? 'text-brand-green' : 'text-foreground')}>{step.title}</p>
+                <div className={cn('mb-6 flex-1 rounded-lg px-3 py-2', isActive && 'bg-brand-soft')}>
+                  <p className={cn('text-sm font-semibold', isActive ? 'text-brand' : 'text-foreground')}>{step.title}</p>
                   <p className="text-xs text-muted-foreground">{step.subtitle}</p>
                 </div>
               </li>

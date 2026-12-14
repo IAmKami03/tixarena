@@ -87,7 +87,7 @@ export function DisputesTab() {
             <tr key={dispute._id} className="border-b border-border last:border-0">
               <td className="px-4 py-3">
                 <span className="flex items-center gap-2.5 font-medium text-foreground">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-mint text-[10px] font-semibold text-brand-green">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-[10px] font-semibold text-brand">
                     {dispute.attendeeName.slice(0, 2).toUpperCase()}
                   </span>
                   {dispute.attendeeName}
@@ -97,7 +97,7 @@ export function DisputesTab() {
               <td className="px-4 py-3 font-space font-medium text-foreground">₦{nairaFormatter.format(dispute.amount)}</td>
               <td className="px-4 py-3 text-muted-foreground">Paystack</td>
               <td className="px-4 py-3">
-                <Badge className={cn(dispute.status === 'challenged' ? 'bg-brand-mint text-brand-green' : 'bg-amber-100 text-amber-700')}>
+                <Badge className={cn(dispute.status === 'challenged' ? 'bg-brand-soft text-brand' : 'bg-amber-100 text-amber-700')}>
                   {STATUS_LABELS[dispute.status] ?? dispute.status}
                 </Badge>
               </td>

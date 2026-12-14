@@ -65,7 +65,7 @@ export default function AdminOrganizerFlagDetail() {
 
   return (
     <div className="mx-auto max-w-3xl pb-20">
-      <Link to="/admin/reports" className="flex items-center gap-1 text-xs font-medium text-brand-green">
+      <Link to="/admin/reports" className="flex items-center gap-1 text-xs font-medium text-brand">
         <ArrowLeft className="size-3.5" />
         Back to reports
       </Link>

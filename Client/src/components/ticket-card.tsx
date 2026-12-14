@@ -43,7 +43,7 @@ export function TicketCard({ ticket, onSecondaryAction }: { ticket: TicketCardDa
         {/* Main stub — dark, holds the event details */}
         <div
           className="flex-1 p-7 text-white"
-          style={{ background: 'linear-gradient(to bottom right, #0C5C48, #021713)' }}
+          style={{ background: 'linear-gradient(to bottom right, #7C3AED, #0E0A1A)' }}
         >
           <div className="flex items-start justify-between gap-3">
             <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-medium tracking-wide uppercase">
@@ -53,7 +53,7 @@ export function TicketCard({ ticket, onSecondaryAction }: { ticket: TicketCardDa
             {ticket.tierVariant === 'free' ? (
               <Badge className="bg-amber-500 text-white">{ticket.tierLabel}</Badge>
             ) : (
-              <Badge variant="outline" className="border-emerald-400 text-emerald-400">
+              <Badge variant="outline" className="border-pink-300 text-pink-300">
                 {ticket.tierLabel}
               </Badge>
             )}
@@ -75,7 +75,7 @@ export function TicketCard({ ticket, onSecondaryAction }: { ticket: TicketCardDa
 
         {/* Tear-off stub — QR + ticket id */}
         <div className="flex shrink-0 flex-col items-center gap-4 border-t-2 border-dashed border-border bg-background p-6 sm:w-56 sm:border-t-0 sm:border-l-2">
-          <Badge variant="outline" className="rounded-full border-emerald-500 text-emerald-600">
+          <Badge variant="outline" className="rounded-full border-brand text-brand">
             Admit {ticket.admits}
           </Badge>
           {/* Generated server-side from the ticket's code — see
@@ -87,14 +87,14 @@ export function TicketCard({ ticket, onSecondaryAction }: { ticket: TicketCardDa
             <p className="text-sm font-bold text-foreground">{ticket.ticketId}</p>
             <p className="text-xs text-muted-foreground">{ticket.ticketCode}</p>
             <p className="mt-1 text-xs text-muted-foreground italic">Non-transferable</p>
-            <p className="mt-1 text-xs font-medium text-brand-green">Eventra</p>
+            <p className="mt-1 text-xs font-medium text-brand">TixArena</p>
           </div>
         </div>
       </div>
 
       <div className="mt-4 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="flex size-3.5 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">✓</span>
+          <span className="flex size-3.5 items-center justify-center rounded-full bg-brand/10 text-brand">✓</span>
           {ticket.statusNote}
         </p>
         <div className="flex gap-2">

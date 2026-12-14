@@ -59,7 +59,7 @@ export default function OnboardingOrganization() {
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-brand-green uppercase">Step 1 of 4</p>
+      <p className="text-xs font-semibold tracking-wide text-brand uppercase">Step 1 of 4</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">About your organization</h1>
       <p className="mt-1 text-sm text-muted-foreground">This is what attendees see on your events and profile.</p>
 
@@ -160,7 +160,7 @@ export default function OnboardingOrganization() {
             text="Continue →"
             type="submit"
             loading={saveProfile.isPending}
-            classname="h-10 px-5 bg-brand-green text-white hover:bg-brand-green/90"
+            classname="h-10 px-5 bg-brand text-white hover:bg-brand/90"
           />
         </div>
       </form>

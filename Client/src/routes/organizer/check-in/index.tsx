@@ -34,7 +34,7 @@ export default function OrganizerCheckIn() {
         <AccountBanner profile={user.organizerProfile} onDismiss={() => setBannerDismissed(true)} />
       )}
 
-      <p className="text-xs font-medium tracking-wide text-brand-green uppercase">At the Gate</p>
+      <p className="text-xs font-medium tracking-wide text-brand uppercase">At the Gate</p>
       <h1 className="mt-1 text-2xl font-bold text-foreground">Check-in</h1>
       <p className="mt-1 text-sm text-muted-foreground">Scan tickets at the door, fast, even offline.</p>
 
@@ -55,7 +55,7 @@ export default function OrganizerCheckIn() {
                 </span>
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-brand-green transition-all"
+                    className="h-full rounded-full bg-brand transition-all"
                     style={{ width: `${data.stats.total ? (data.stats.checkedIn / data.stats.total) * 100 : 0}%` }}
                   />
                 </div>

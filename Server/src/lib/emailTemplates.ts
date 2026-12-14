@@ -1,13 +1,14 @@
 import { env } from '../config/keys.js'
 
 // Brand palette pulled from the actual app (index.css / ticket-card.tsx),
-// not invented for email — #0C5C48 is the same gradient start used on the
-// in-app ticket stub, so a ticket looks like the same "brand" wherever
-// it's seen. Email clients can't read CSS custom properties, so these are
+// not invented for email: #7C3AED is the same gradient start used on the
+// in-app ticket stub, so a ticket looks like the same brand wherever it's
+// seen. Email clients can't read CSS custom properties, so these are
 // hardcoded hex, kept in one place for this file to stay consistent.
-const BRAND_GREEN = '#0C5C48'
-const BRAND_GREEN_DARK = '#021713'
-const BRAND_MINT = '#E9F5F0'
+const BRAND = '#7C3AED'
+const BRAND_DARK = '#0E0A1A'
+const BRAND_SOFT = '#F3EEFF'
+const BRAND_ACCENT = '#DB2777'
 const BRAND_AMBER = '#F59E0B'
 const INK = '#1C1917'
 const SUBTLE = '#57534E'
@@ -28,7 +29,7 @@ const baseLayout = (
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <title>${title} - Eventra</title>
+        <title>${title} - TixArena</title>
         <style>
           @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -59,10 +60,10 @@ const baseLayout = (
           }
 
           /* Solid brand banner instead of a decorative gradient — reads as
-             "Eventra green" at a glance rather than generic rainbow trim */
+             the TixArena purple at a glance rather than generic rainbow trim */
           .top-banner {
             height: 6px;
-            background-color: ${BRAND_GREEN};
+            background-color: ${BRAND};
           }
 
           .header {
@@ -89,8 +90,8 @@ const baseLayout = (
           .event-badge {
             font-size: 11px;
             font-weight: 700;
-            color: ${BRAND_GREEN};
-            background-color: ${BRAND_MINT};
+            color: ${BRAND};
+            background-color: ${BRAND_SOFT};
             padding: 4px 10px;
             border-radius: 20px;
             letter-spacing: 0.03em;
@@ -114,7 +115,7 @@ const baseLayout = (
           .greeting {
             font-size: 15px;
             font-weight: 600;
-            color: ${BRAND_GREEN};
+            color: ${BRAND};
             margin-bottom: 12px;
           }
 
@@ -127,10 +128,10 @@ const baseLayout = (
 
           .ticket-line {
             margin: 24px 0;
-            background-color: ${BRAND_MINT};
+            background-color: ${BRAND_SOFT};
             padding: 16px 20px;
             border-radius: 12px;
-            border-left: 4px solid ${BRAND_GREEN};
+            border-left: 4px solid ${BRAND};
           }
 
           .ticket-line p {
@@ -146,7 +147,7 @@ const baseLayout = (
           }
 
           .button {
-            background-color: ${BRAND_GREEN};
+            background-color: ${BRAND};
             color: #FFFFFF !important;
             padding: 14px 32px;
             border-radius: 12px;
@@ -170,10 +171,10 @@ const baseLayout = (
                standard, universally-supported way to center a row of boxes
                in HTML email. */
             display: inline-block;
-            background-color: ${BRAND_MINT};
+            background-color: ${BRAND_SOFT};
             padding: 16px 24px;
             border-radius: 16px;
-            border: 2px dashed ${BRAND_GREEN};
+            border: 2px dashed ${BRAND};
           }
 
           .code-digit {
@@ -183,10 +184,10 @@ const baseLayout = (
             line-height: 56px;
             background-color: #FFFFFF;
             border-radius: 12px;
-            border: 2px solid #CFE8DF;
+            border: 2px solid #DDD0FB;
             font-size: 28px;
             font-weight: 800;
-            color: ${BRAND_GREEN};
+            color: ${BRAND};
             letter-spacing: 2px;
             text-align: center;
             vertical-align: middle;
@@ -212,11 +213,11 @@ const baseLayout = (
             margin: 24px 0;
             border-radius: 16px;
             overflow: hidden;
-            border: 1px solid #DCEEE7;
+            border: 1px solid #E9E0FD;
           }
 
           .stub-head {
-            background: linear-gradient(135deg, ${BRAND_GREEN} 0%, ${BRAND_GREEN_DARK} 100%);
+            background: linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%);
             color: #FFFFFF;
             padding: 20px 24px;
           }
@@ -226,7 +227,7 @@ const baseLayout = (
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #BFE3D6;
+            color: #D8C8FB;
             margin: 0 0 6px;
           }
 
@@ -239,18 +240,18 @@ const baseLayout = (
 
           .stub-meta {
             font-size: 13px;
-            color: #E4F3EE;
+            color: #EDE6FF;
             margin: 2px 0;
           }
 
           .stub-tear {
             height: 0;
-            border-top: 2px dashed #CFE8DF;
+            border-top: 2px dashed #DDD0FB;
             position: relative;
           }
 
           .stub-body {
-            background-color: ${BRAND_MINT};
+            background-color: ${BRAND_SOFT};
             padding: 18px 24px;
           }
 
@@ -259,7 +260,7 @@ const baseLayout = (
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: ${BRAND_GREEN};
+            color: ${BRAND};
             margin: 0 0 10px;
           }
 
@@ -267,7 +268,7 @@ const baseLayout = (
              real ticket code never has to fit next to a label on one line. */
           .stub-ticket {
             background-color: #FFFFFF;
-            border: 1px solid #CFE8DF;
+            border: 1px solid #DDD0FB;
             border-radius: 10px;
             padding: 16px;
             margin-bottom: 8px;
@@ -325,7 +326,7 @@ const baseLayout = (
           }
 
           .footer-link:hover {
-            color: ${BRAND_GREEN};
+            color: ${BRAND};
           }
 
           @media only screen and (max-width: 640px) {
@@ -355,10 +356,8 @@ const baseLayout = (
             <div class="header">
               <div class="logo-row">
                 <div class="logo-text">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${BRAND_GREEN}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 10px;">
-                    <path d="M4 19 L9 4 L13 19 L17 6 L20 19" />
-                  </svg>
-                  Eventra
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 64 64" style="margin-right: 10px;"><path d="M32 4C34 24 40 30 60 32C40 34 34 40 32 60C30 40 24 34 4 32C24 30 30 24 32 4Z" fill="${BRAND_ACCENT}"/><path d="M50 8C51 13 52 14 56 15C52 16 51 17 50 22C49 17 48 16 44 15C48 14 49 13 50 8Z" fill="${BRAND}"/></svg>
+                  TixArena
                 </div>
                 <span class="event-badge">✨ Live</span>
               </div>
@@ -411,7 +410,7 @@ const baseLayout = (
                 <a href="#" class="footer-link">Unsubscribe</a>
               </div>
               <p style="margin-bottom: 8px;">
-                © ${new Date().getFullYear()} Eventra. All rights reserved.
+                © ${new Date().getFullYear()} TixArena. All rights reserved.
               </p>
               <p style="color: ${MUTED}; font-size: 12px;">
                 Making every event unforgettable. 🎪
@@ -425,7 +424,7 @@ const baseLayout = (
 
 export const resetPasswordTemplate = (name: string, code: string) =>
   baseLayout(
-    'Reset your Eventra password 🔑',
+    'Reset your TixArena password 🔑',
     name,
     `
       We got a request to reset the password on your account.
@@ -446,10 +445,10 @@ export const resetPasswordTemplate = (name: string, code: string) =>
  */
 export const adminInviteTemplate = (name: string, code: string, inviterName: string, roleLabel: string) =>
   baseLayout(
-    "You're invited to Eventra's admin team 🛡️",
+    "You're invited to TixArena's admin team 🛡️",
     name,
     `
-      ${inviterName} has added you as ${roleLabel} on Eventra's admin console.
+      ${inviterName} has added you as ${roleLabel} on TixArena's admin console.
       Enter this code to set your password and get started.
     `,
     undefined,
@@ -469,7 +468,7 @@ export const guestTicketAccessTemplate = (code: string) =>
     'Access your tickets 🎟️',
     'there',
     `
-      Someone requested access to the Eventra ticket(s) linked to this email address.
+      Someone requested access to the TixArena ticket(s) linked to this email address.
       Enter this code to view and manage them — if this wasn't you, you can safely ignore this email.
     `,
     undefined,
@@ -547,7 +546,7 @@ export const ticketConfirmationTemplate = (
 
 export const organizerApprovedTemplate = (name: string) =>
   baseLayout(
-    "You're approved to organize on Eventra! ✅",
+    "You're approved to organize on TixArena! ✅",
     name,
     `
       Good news — your organizer account has been approved.
@@ -653,10 +652,10 @@ export const refundProcessedTemplate = (name: string, eventTitle: string, amount
 
 export const verifyAccountTemplate = (name: string, code: string, actionLink?: string) =>
   baseLayout(
-    'Your Access to Eventra 🎟️',
+    'Your Access to TixArena 🎟️',
     name,
     `
-      Welcome to <strong>Eventra</strong> — your backstage pass to managing incredible events.
+      Welcome to <strong>TixArena</strong> — your backstage pass to managing incredible events.
       You're one step away from going live.
 
       <div class="ticket-line">
