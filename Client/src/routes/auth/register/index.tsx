@@ -12,7 +12,7 @@ import { FormBox } from '@/components/ui/form-box'
 import { GoogleIcon } from '@/components/icons/google-icon'
 import { Logo } from '@/components/logo'
 import { authApi } from '@/features/auth/api'
-import { useGoogleAuth } from '@/features/auth/use-auth'
+import { isGoogleSignInEnabled, useGoogleAuth } from '@/features/auth/use-auth'
 import { registerSchema, type RegisterSchemaType } from '@/lib/schema'
 
 export default function Register() {
@@ -142,28 +142,32 @@ export default function Register() {
         />
       </form>
 
-      <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-border" />
-        or
-        <span className="h-px flex-1 bg-border" />
-      </div>
+      {isGoogleSignInEnabled && (
+        <>
+          <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            or
+            <span className="h-px flex-1 bg-border" />
+          </div>
 
-      <Button
-        type="button"
-        variant="outline"
-        className="h-11 w-full gap-2"
-        disabled={googleAuth.isPending}
-        onClick={() => {
-          if (!agreedToTerms) {
-            toast.error("You'll need to agree to the Terms of Service and Privacy Policy to continue.")
-            return
-          }
-          googleAuth.login()
-        }}
-      >
-        {googleAuth.isPending ? <Loader2 className="size-4 animate-spin" /> : <GoogleIcon className="size-4" />}
-        Sign in with Google
-      </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 w-full gap-2"
+            disabled={googleAuth.isPending}
+            onClick={() => {
+              if (!agreedToTerms) {
+                toast.error("You'll need to agree to the Terms of Service and Privacy Policy to continue.")
+                return
+              }
+              googleAuth.login()
+            }}
+          >
+            {googleAuth.isPending ? <Loader2 className="size-4 animate-spin" /> : <GoogleIcon className="size-4" />}
+            Sign in with Google
+          </Button>
+        </>
+      )}
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
         Already have an account?{' '}

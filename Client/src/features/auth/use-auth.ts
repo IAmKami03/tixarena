@@ -47,6 +47,33 @@ export function useLogout() {
 }
 
 /**
+ * Whether "Sign in with Google" is available in this build. Google's script
+ * throws ("Missing required parameter client_id") as soon as useGoogleLogin
+ * runs without a client ID, which crashed every auth page, so the hook is only
+ * used when VITE_GOOGLE_CLIENT_ID is set and the buttons are hidden otherwise.
+ */
+export const isGoogleSignInEnabled = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID)
+
+type GoogleTokenLoginOptions = { onToken: (accessToken: string) => void; onError: () => void }
+
+function useConfiguredGoogleTokenLogin({ onToken, onError }: GoogleTokenLoginOptions) {
+  return useGoogleLogin({
+    flow: 'implicit',
+    scope: 'openid email profile',
+    onSuccess: tokenResponse => onToken(tokenResponse.access_token),
+    onError,
+  })
+}
+
+function useUnconfiguredGoogleTokenLogin(options: GoogleTokenLoginOptions): () => void {
+  return () => options.onError()
+}
+
+// Chosen once at module load (the env var is fixed at build time), so every
+// render calls the same hook.
+const useGoogleTokenLogin = isGoogleSignInEnabled ? useConfiguredGoogleTokenLogin : useUnconfiguredGoogleTokenLogin
+
+/**
  * Wraps useGoogleLogin's implicit-flow login (returns an access token from
  * Google, not an ID token — see google-auth.service.ts on the backend for
  * why: it's verified there via Google's tokeninfo + userinfo endpoints
@@ -70,20 +97,14 @@ export function useGoogleAuth({
     onError: (err: Error) => onError?.(err.message),
   })
 
-  const googleLogin = useGoogleLogin({
-    flow: 'implicit',
-    scope: 'openid email profile',
-    onSuccess: tokenResponse => exchangeToken.mutate(tokenResponse.access_token),
+  const startGoogleLogin = useGoogleTokenLogin({
+    onToken: accessToken => exchangeToken.mutate(accessToken),
     onError: () => onError?.('Google sign-in was cancelled or failed'),
   })
 
-  const login = () => {
-    if (!import.meta.env.VITE_GOOGLE_CLIENT_ID) {
-      onError?.('Google sign-in is not configured yet')
-      return
-    }
-    googleLogin()
-  }
+  // Takes no arguments so it can be passed straight to onClick without the
+  // click event being forwarded to Google as config.
+  const login = () => startGoogleLogin()
 
   return { login, isPending: exchangeToken.isPending }
 }
